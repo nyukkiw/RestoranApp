@@ -1,3 +1,40 @@
 <resources>
     <string name="app_name">RestoranApp</string>
+
+    <!-- Layar masuk -->
+    <string name="judul_masuk">Masuk Pelayan</string>
+    <string name="petunjuk_masuk">Gunakan akun uji dari dosen. Akun hanya disimpan di memori selama aplikasi berjalan.</string>
+    <string name="label_nama_pengguna">Username</string>
+    <string name="label_kata_sandi">Kata sandi</string>
+    <string name="tombol_masuk">Masuk</string>
+    <string name="pesan_isian_masuk_kosong">Username dan kata sandi wajib diisi.</string>
+    <string name="tombol_lewati_masuk_debug">Lewati login (debug)</string>
+
+    <!-- Navigasi utama -->
+    <string name="navigasi_menu">Menu</string>
+    <string name="navigasi_pesanan_baru">Pesan</string>
+    <string name="navigasi_riwayat">Riwayat</string>
+    <string name="navigasi_statistik">Statistik</string>
+
+    <!-- Layar Menu -->
+    <string name="tombol_coba_lagi">Coba lagi</string>
+    <string name="pesan_menu_kosong">Belum ada makanan aktif yang ditampilkan.</string>
+    <string name="pesan_menampilkan_data_terakhir">%1$s Menampilkan data terakhir.</string>
+
+    <!-- Layar Pesanan baru -->
+    <string name="label_nomor_meja">Nomor meja</string>
+    <string name="label_porsi">Porsi</string>
+    <string name="judul_pilih_makanan">Pilih makanan dan jumlah porsi</string>
+    <string name="tombol_kirim_pesanan">Kirim pesanan</string>
+    <string name="tombol_kirim_ulang">Kirim ulang</string>
+    <string name="judul_pesanan_tercatat">Pesanan tercatat</string>
+    <string name="hasil_id_pesanan">ID pesanan: %1$d</string>
+    <string name="hasil_status_pesanan">Status: %1$s</string>
+    <string name="hasil_total_pesanan">Total: %1$s</string>
+    <string name="catatan_pesanan_sudah_tercatat">Pesanan ini sudah tercatat sebelumnya, jadi tidak dibuat dua kali.</string>
+    <string name="tombol_buat_pesanan_baru">Buat pesanan baru</string>
+
+    <!-- Layar yang belum dikerjakan -->
+    <string name="layar_riwayat_belum_dibuat">Layar Riwayat belum dikerjakan</string>
+    <string name="layar_statistik_belum_dibuat">Layar Statistik belum dikerjakan</string>
 </resources>
