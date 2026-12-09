@@ -86,19 +86,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/teks_pesan_kesalahan" />
 
-    <!-- Hanya tampil di build debug. HAPUS sebelum pengumpulan tugas. -->
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/tombol_lewati_masuk_debug"
-        style="@style/Widget.Material3.Button.TextButton"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:text="@string/tombol_lewati_masuk_debug"
-        android:visibility="gone"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tombol_masuk" />
-
     <ProgressBar
         android:id="@+id/indikator_pemuatan"
         android:layout_width="wrap_content"
@@ -107,6 +94,6 @@
         android:visibility="gone"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tombol_lewati_masuk_debug" />
+        app:layout_constraintTop_toBottomOf="@id/tombol_masuk" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

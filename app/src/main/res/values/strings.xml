@@ -8,8 +8,6 @@
     <string name="label_kata_sandi">Kata sandi</string>
     <string name="tombol_masuk">Masuk</string>
     <string name="pesan_isian_masuk_kosong">Username dan kata sandi wajib diisi.</string>
-    <string name="tombol_lewati_masuk_debug">Lewati login (debug)</string>
-
     <!-- Navigasi utama -->
     <string name="navigasi_menu">Menu</string>
     <string name="navigasi_pesanan_baru">Pesan</string>

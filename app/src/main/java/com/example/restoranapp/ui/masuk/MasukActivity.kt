@@ -8,8 +8,6 @@ import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import com.example.restoranapp.BuildConfig
-import com.example.restoranapp.data.jaringan.PenyimpanAkun
 import com.example.restoranapp.databinding.ActivityMasukBinding
 import com.example.restoranapp.ui.utama.UtamaActivity
 
@@ -27,20 +25,6 @@ class MasukActivity : AppCompatActivity() {
 
         tampilan.tombolMasuk.setOnClickListener { kirimIsianMasuk() }
         viewModel.keadaan.observe(this, ::tampilkanKeadaan)
-        siapkanTombolLewatiMasukDebug()
-    }
-
-    // HAPUS fungsi ini, tombolnya di activity_masuk.xml, dan string-nya sebelum pengumpulan tugas.
-    // Tombol hanya tampil di build debug dan memakai akun palsu, jadi permintaan yang
-    // butuh login asli tetap ditolak server.
-    private fun siapkanTombolLewatiMasukDebug() {
-        if (!BuildConfig.DEBUG) return
-
-        tampilan.tombolLewatiMasukDebug.visibility = View.VISIBLE
-        tampilan.tombolLewatiMasukDebug.setOnClickListener {
-            PenyimpanAkun.simpan(AKUN_PALSU_DEBUG, AKUN_PALSU_DEBUG)
-            pindahKeHalamanUtama()
-        }
     }
 
     private fun kirimIsianMasuk() {
@@ -69,10 +53,6 @@ class MasukActivity : AppCompatActivity() {
     private fun pindahKeHalamanUtama() {
         startActivity(Intent(this, UtamaActivity::class.java))
         finish()
-    }
-
-    private companion object {
-        const val AKUN_PALSU_DEBUG = "debug"
     }
 
     private fun terapkanJarakBilahSistem() {
