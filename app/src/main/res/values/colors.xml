@@ -2,4 +2,16 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Warna lencana status pesanan (tema terang) -->
+    <color name="status_baru_latar">#FFE3F2FD</color>
+    <color name="status_baru_teks">#FF0D47A1</color>
+    <color name="status_diproses_latar">#FFFFF3E0</color>
+    <color name="status_diproses_teks">#FFE65100</color>
+    <color name="status_selesai_latar">#FFE8F5E9</color>
+    <color name="status_selesai_teks">#FF1B5E20</color>
+    <color name="status_dibatalkan_latar">#FFFFEBEE</color>
+    <color name="status_dibatalkan_teks">#FFB71C1C</color>
+    <color name="status_lain_latar">#FFECEFF1</color>
+    <color name="status_lain_teks">#FF37474F</color>
 </resources>

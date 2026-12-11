@@ -1,0 +1,788 @@
+\documentclass[12pt,a4paper]{report}
+
+% ============================================================================
+% Paket & Pengaturan Dokumen
+% ============================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[indonesian]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{setspace}
+\onehalfspacing
+
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{amsmath}
+\usepackage{xurl}
+\usepackage{etoolbox}
+
+% Algoritma / Pseudocode
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\floatname{algorithm}{Algoritma}
+\renewcommand{\listalgorithmname}{Daftar Algoritma (Pseudocode)}
+\AtBeginEnvironment{algorithm}{\singlespacing\small}
+\AtBeginEnvironment{algorithmic}{\singlespacing\footnotesize}
+\algrenewcommand\algorithmicrequire{\textbf{Masukan:}}
+\algrenewcommand\algorithmicensure{\textbf{Keluaran:}}
+\algrenewcommand\algorithmicif{\textbf{jika}}
+\algrenewcommand\algorithmicthen{\textbf{maka}}
+\algrenewcommand\algorithmicelse{\textbf{selain itu}}
+\algrenewcommand\algorithmicfor{\textbf{untuk}}
+\algrenewcommand\algorithmicforall{\textbf{untuk setiap}}
+\algrenewcommand\algorithmicdo{\textbf{lakukan}}
+\algrenewcommand\algorithmicwhile{\textbf{selama}}
+\algrenewcommand\algorithmicrepeat{\textbf{ulangi}}
+\algrenewcommand\algorithmicuntil{\textbf{hingga}}
+\algrenewcommand\algorithmicreturn{\textbf{kembalikan}}
+\algrenewcommand\algorithmicend{\textbf{selesai}}
+
+% Flowchart TikZ
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, backgrounds, calc}
+
+% Kode sumber (Kotlin)
+\usepackage{listings}
+\definecolor{kodeBg}{RGB}{248,249,250}
+\definecolor{kodeBorder}{RGB}{218,222,226}
+\definecolor{kodeKeyword}{RGB}{0,92,197}
+\definecolor{kodeComment}{RGB}{106,115,125}
+\definecolor{kodeString}{RGB}{3,102,53}
+\definecolor{warnaUtama}{RGB}{21,76,121}
+\definecolor{warnaAksen}{RGB}{230,126,34}
+
+\lstdefinelanguage{Kotlin}{
+    keywords={package, import, class, object, interface, fun, val, var, private, public,
+              internal, override, suspend, data, sealed, enum, companion, init, return,
+              if, else, when, for, while, in, is, as, try, catch, null, true, false,
+              continue, break, by, get, set},
+    keywordstyle=\color{kodeKeyword}\bfseries,
+    ndkeywords={Int, Long, String, Boolean, List, Map, MutableLiveData, LiveData,
+                ViewModel, Fragment, Pesanan, StatusPesanan, HasilApi, Job, Semaphore},
+    ndkeywordstyle=\color{teal}\bfseries,
+    comment=[l]{//},
+    morecomment=[s]{/*}{*/},
+    commentstyle=\color{kodeComment}\itshape,
+    stringstyle=\color{kodeString},
+    morestring=[b]",
+    sensitive=true
+}
+
+\lstset{
+    language=Kotlin,
+    basicstyle=\ttfamily\footnotesize,
+    backgroundcolor=\color{kodeBg},
+    frame=single,
+    rulecolor=\color{kodeBorder},
+    numbers=left,
+    numberstyle=\tiny\color{kodeComment},
+    numbersep=8pt,
+    tabsize=4,
+    breaklines=true,
+    breakatwhitespace=true,
+    showstringspaces=false,
+    captionpos=b,
+    xleftmargin=12pt,
+    framexleftmargin=8pt
+}
+
+% Hyperref (harus dimuat terakhir)
+\usepackage[hidelinks]{hyperref}
+
+\sloppy
+\emergencystretch=3em
+
+% Gaya Header & Footer
+\setlength{\headheight}{15pt}
+\addtolength{\topmargin}{-3pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textit{Laporan Tugas Akhir Pemrograman Android -- RestoranApp}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Gaya Judul Bab
+\titleformat{\chapter}[display]
+  {\normalfont\Large\bfseries\color{warnaUtama}}
+  {\chaptername\ \thechapter}{8pt}{\LARGE}
+\titlespacing*{\chapter}{0pt}{-15pt}{18pt}
+
+% Gaya Node Flowchart TikZ
+\tikzset{
+    fcstart/.style={rectangle, rounded corners=12pt, minimum width=3.2cm, minimum height=0.78cm,
+        text centered, draw=warnaUtama, fill=blue!10, font=\footnotesize\bfseries, align=center, inner sep=5pt},
+    fcproc/.style={rectangle, rounded corners=3pt, minimum width=3.6cm, minimum height=0.78cm,
+        text centered, draw=black!75, fill=gray!8, font=\footnotesize, align=center, text width=4.8cm, inner sep=5pt},
+    fcio/.style={trapezium, trapezium left angle=72, trapezium right angle=108,
+        minimum width=3.2cm, minimum height=0.78cm, text centered, draw=teal!80!black,
+        fill=teal!10, font=\footnotesize, align=center, text width=4.4cm, inner sep=4pt},
+    fcdec/.style={diamond, aspect=2.2, minimum width=3.0cm, minimum height=0.82cm,
+        text centered, draw=warnaAksen!90!black, fill=orange!12, font=\footnotesize, align=center, inner sep=2pt},
+    fcarrow/.style={-{Stealth[length=2.4mm]}, thick, draw=black!80},
+    fclabel/.style={font=\scriptsize\bfseries, fill=white, inner sep=2pt}
+}
+\AtBeginEnvironment{figure}{\singlespacing}
+\AtBeginEnvironment{table}{\singlespacing}
+\AtBeginEnvironment{lstlisting}{\singlespacing}
+
+\begin{document}
+
+% ============================================================================
+% HALAMAN JUDUL
+% ============================================================================
+\begin{titlepage}
+    \singlespacing
+    \centering
+    \vspace*{0.5cm}
+
+    {\Large\bfseries LAPORAN TUGAS AKHIR\par}
+    \vspace{0.15cm}
+    {\large\bfseries MATA KULIAH PEMROGRAMAN ANDROID\par}
+
+    \vspace{1.0cm}
+
+    {\Large\bfseries APLIKASI ANDROID PELAYAN RESTORAN (RESTORANAPP)\par}
+    \vspace{0.2cm}
+    {\large\bfseries BERBASIS KOTLIN, XML, DAN REST API\par}
+    \vspace{0.3cm}
+    {\normalsize\itshape Dokumentasi Arsitektur, Penjelasan Baris Kode, Flowchart, dan Pseudocode\par}
+
+    \vfill
+
+    \includegraphics[width=7.4cm]{logo_usd.png}
+
+    \vfill
+
+    {\normalsize\bfseries Disusun Oleh:\par}
+    \vspace{0.45cm}
+
+    \begin{tabular}{@{}l@{\qquad}l@{}}
+        \textbf{Gerardo Mayella Ardianta} & \textbf{NIM: 2335314003} \\[0.25cm]
+        \textbf{Banyu Ampar Paraya}       & \textbf{NIM: 235314006}  \\
+    \end{tabular}
+
+    \vfill
+
+    {\large\bfseries
+        PROGRAM STUDI INFORMATIKA \\[0.1cm]
+        FAKULTAS SAINS DAN TEKNOLOGI \\[0.1cm]
+        UNIVERSITAS SANATA DHARMA \\[0.1cm]
+        YOGYAKARTA \\[0.1cm]
+        2026
+    \par}
+\end{titlepage}
+
+% ============================================================================
+% DAFTAR ISI, DAFTAR GAMBAR, DAFTAR ALGORITMA
+% ============================================================================
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\listoffigures
+\clearpage
+\listofalgorithms
+\clearpage
+\pagenumbering{arabic}
+
+% ============================================================================
+% BAB 1: PENDAHULUAN & ARSITEKTUR
+% ============================================================================
+\chapter{Pendahuluan dan Arsitektur Aplikasi}
+
+\section{Gambaran Umum Sistem}
+\textbf{RestoranApp} adalah aplikasi Android untuk membantu pelayan restoran menjalankan operasional harian secara langsung melalui REST API. Aplikasi dikembangkan menggunakan bahasa \textbf{Kotlin} dengan antarmuka \textbf{XML + Material 3}, pola arsitektur \textbf{MVVM} (\textit{Model--View--ViewModel}), \textbf{ViewBinding}, \textbf{LiveData}, \textbf{Kotlin Coroutines}, serta \textbf{Retrofit 2 + OkHttp}.
+
+Fitur utama yang diimplementasikan meliputi:
+\begin{enumerate}[leftmargin=1.5em]
+    \item \textbf{Layar Masuk (Autentikasi)}: Verifikasi akun pelayan memakai \textit{HTTP Basic Auth} dan menyimpan kredensial hanya di memori selama proses aplikasi berjalan.
+    \item \textbf{Layar Menu}: Menampilkan daftar makanan aktif beserta kode dan harga dalam format Rupiah.
+    \item \textbf{Layar Pesanan Baru}: Validasi nomor meja dan porsi (1--999), penggabungan kode makanan duplikat, kunci idempotensi (\texttt{Idempotency-Key}), serta mekanisme kirim ulang aman.
+    \item \textbf{Layar Riwayat, Detail, dan Ubah Status}: Daftar pesanan berhalaman (\textit{cursor pagination}), filter status, lembar detail pesanan beserta rincian item dan total, serta perubahan status sesuai mesin keadaan (\textit{state machine}) API.
+    \item \textbf{Layar Statistik dan Laporan Penjualan}: Pengambilan seluruh halaman pesanan pada rentang tanggal \textbf{WIB} (konversi dari waktu server \textbf{UTC}), pengambilan detail secara paralel terkendali untuk mendapatkan total rupiah dan item terjual, rekap harian, menu terlaris, serta ekspor laporan (teks, bagikan, salin, dan file CSV).
+\end{enumerate}
+
+\section{Batasan Teknis Penting dari REST API}
+Berdasarkan spesifikasi server restoran, terdapat tiga karakteristik penting yang secara langsung memengaruhi desain kode:
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{Daftar pesanan tidak memuat total dan item}: Endpoint \texttt{GET pesanan.php} hanya mengembalikan \texttt{id}, \texttt{nomor\_meja}, \texttt{status}, dan \texttt{dibuat\_pada}. Nilai \texttt{total\_rupiah} dan daftar \texttt{items} baru tersedia pada endpoint detail \texttt{GET pesanan.php?id=<id>}.
+    \item \textbf{Zona waktu server adalah UTC}: Field \texttt{dibuat\_pada} berformat UTC (contoh: \texttt{"2026-12-04T15:30:56Z"}). Karena WIB adalah $\text{UTC}+7$, pesanan pukul \texttt{17:00--23:59 UTC} sebenarnya jatuh pada \textbf{tanggal berikutnya} dalam WIB (\texttt{00:00--06:59 WIB}).
+    \item \textbf{Aturan transisi status satu arah}: Status \texttt{baru} hanya boleh berubah ke \texttt{diproses} atau \texttt{dibatalkan}; status \texttt{diproses} hanya boleh ke \texttt{selesai}; status \texttt{selesai} dan \texttt{dibatalkan} bersifat final.
+\end{itemize}
+
+\section{Struktur Paket Kode Sumber}
+Tabel~\ref{tab:struktur-kode} merangkum organisasi direktori di bawah \texttt{app/src/main/java/com/example/restoranapp/}.
+
+\begin{table}[H]
+\centering
+\caption{Struktur paket dan tanggung jawab modul RestoranApp}
+\label{tab:struktur-kode}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{>{\ttfamily\small}l X}
+\toprule
+\normalfont\textbf{Paket} & \textbf{Tanggung Jawab dan Berkas Utama} \\
+\midrule
+data/model/ & Model JSON (\texttt{Makanan}, \texttt{Pesanan}, \texttt{ItemPesanan}, \texttt{PermintaanApi}), konstanta \texttt{BatasPesanan}, dan aturan status \texttt{StatusPesanan}. \\
+data/jaringan/ & Konfigurasi Retrofit (\texttt{KlienRestoran}), definisi endpoint (\texttt{LayananRestoran}), interceptor Basic Auth (\texttt{PenambahHeaderAutentikasi}), dan \texttt{PenyimpanAkun}. \\
+data/repositori/ & Pembungkus hasil API (\texttt{HasilApi}), penerjemah error HTTP/jaringan (\texttt{PenerjemahKegagalan}), \texttt{RepositoriMenu}, dan \texttt{RepositoriPesanan}. \\
+ui/masuk/ & Layar autentikasi (\texttt{MasukActivity}, \texttt{MasukViewModel}, \texttt{KeadaanMasuk}). \\
+ui/utama/ & Wadah navigasi bawah 4 tab (\texttt{UtamaActivity}). \\
+ui/menu/ & Layar daftar menu (\texttt{LayarMenuFragment}, \texttt{MenuViewModel}, \texttt{KeadaanMenu}, \texttt{AdapterMenu}). \\
+ui/pesananbaru/ & Form pesanan baru (\texttt{LayarPesananBaruFragment}, \texttt{PesananBaruViewModel}, \texttt{ValidatorPesanan}, \texttt{AdapterPilihanMakanan}). \\
+ui/riwayat/ & Riwayat berhalaman dan lembar detail + ubah status (\texttt{LayarRiwayatFragment}, \texttt{RiwayatViewModel}, \texttt{AdapterRiwayat}, \texttt{LembarDetailPesananFragment}, \texttt{DetailPesananViewModel}, \texttt{AdapterItemPesanan}). \\
+ui/statistik/ & Statistik harian/rentang WIB dan ekspor laporan (\texttt{LayarStatistikFragment}, \texttt{StatistikViewModel}, \texttt{PenghitungStatistik}, \texttt{PembuatLaporan}, \texttt{AdapterRekapMenu}, \texttt{AdapterRekapHarian}). \\
+util/ & Utilitas bersama: \texttt{PemformatRupiah}, \texttt{PengolahWaktuWib}, dan \texttt{FormatStatusPesanan}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Flowchart Arsitektur MVVM dan Alur Data}
+Gambar~\ref{fig:fc-arsitektur} menggambarkan aliran data satu arah (\textit{unidirectional data flow}) dari interaksi pengguna hingga pembaruan tampilan UI di seluruh modul.
+
+\begin{figure}[H]
+\centering
+\resizebox{0.98\textwidth}{!}{%
+\begin{tikzpicture}[node distance=0.72cm]
+    \node (ui) [fcstart] {UI Layer\\(Activity / Fragment + ViewBinding)};
+    \node (vm) [fcproc, below=of ui] {ViewModel\\(Menjalankan Coroutine \& mengelola State)};
+    \node (repo) [fcproc, below=of vm] {Repositori\\(\texttt{RepositoriMenu} / \texttt{RepositoriPesanan})};
+    \node (safe) [fcproc, below=of repo] {\texttt{panggilApiDenganAman()}\\(Interceptor Basic Auth + Retrofit + Error Mapping)};
+    \node (api) [fcio, below=of safe] {REST API Server\\(\texttt{menu.php}, \texttt{pesanan.php})};
+
+    \node (hasil) [fcdec, right=1.5cm of api] {\texttt{HasilApi}?};
+    \node (ok) [fcproc, above=1.2cm of hasil, text width=3.5cm] {Perbarui \texttt{MutableLiveData}\\dengan data terbaru};
+    \node (err) [fcproc, right=1.2cm of hasil, text width=3.6cm] {Perbarui \texttt{MutableLiveData}\\dengan pesan error ramah\\(pertahankan data lama)};
+
+    \draw [fcarrow] (ui) -- node[right, font=\footnotesize] {aksi pengguna} (vm);
+    \draw [fcarrow] (vm) -- (repo);
+    \draw [fcarrow] (repo) -- (safe);
+    \draw [fcarrow] (safe) -- (api);
+    \draw [fcarrow] (api.east) -- (hasil.west);
+    \draw [fcarrow] (hasil.north) -- node[fclabel, right] {Berhasil} (ok.south);
+    \draw [fcarrow] (hasil.east) -- node[fclabel, above] {Gagal} (err.west);
+    \draw [fcarrow] (ok.north) |- node[fclabel, pos=0.75, above] {observe(\texttt{LiveData})} (ui.east);
+    \draw [fcarrow] (err.north) |- (ui.east);
+\end{tikzpicture}%
+}
+\caption{Flowchart arsitektur MVVM dan aliran data aplikasi RestoranApp}
+\label{fig:fc-arsitektur}
+\end{figure}
+
+% ============================================================================
+% BAB 2: FONDASI JARINGAN, MODEL DATA, DAN AUTENTIKASI
+% ============================================================================
+\chapter{Fondasi Jaringan, Model Data, dan Autentikasi}
+
+\section{Autentikasi Memori dan Interceptor OkHttp}
+Kredensial pelayan dikelola oleh objek singleton \texttt{PenyimpanAkun.kt} dan disuntikkan otomatis oleh \texttt{PenambahHeaderAutentikasi.kt}.
+
+\begin{itemize}[leftmargin=1.5em]
+    \item \texttt{PenyimpanAkun.kt} (baris 9--31): Menyimpan \texttt{namaPengguna} dan \texttt{kataSandi} sebagai properti \textit{nullable} di RAM saja (tanpa \texttt{SharedPreferences} maupun log). Fungsi \texttt{buatHeaderAutentikasi()} (baris 26--30) mengonversi kredensial memakai \texttt{Credentials.basic(nama, sandi)} menjadi string \texttt{Basic <base64>}.
+    \item \texttt{PenambahHeaderAutentikasi.kt} (baris 7--19): Mengimplementasikan \texttt{okhttp3.Interceptor}. Pada \texttt{intercept()} (baris 9--18), bila \texttt{buatHeaderAutentikasi()} mengembalikan nilai tidak \texttt{null}, request asli dikloning dengan tambahan header \texttt{Authorization}; jika belum masuk, request diteruskan apa adanya.
+    \item \texttt{KlienRestoran.kt} (baris 10--30): Merakit satu instance \texttt{OkHttpClient} (timeout koneksi dan baca 20 detik pada baris 12, 17--18) dan satu instance \texttt{Retrofit} berbasis \texttt{BuildConfig.BASE\_URL} (baris 22--29) secara \textit{lazy}.
+\end{itemize}
+
+\section{Definisi Endpoint dan Penerjemah Kegagalan}
+Seluruh endpoint HTTP dideklarasikan di \texttt{LayananRestoran.kt} (baris 21--49) menggunakan jalur relatif (tanpa awalan \texttt{/}) agar direktori \texttt{api\_restoran/} pada \texttt{BASE\_URL} tetap terbawa:
+\begin{itemize}[leftmargin=1.5em]
+    \item \texttt{GET menu.php} (\texttt{ambilDaftarMenu}, baris 23--24)
+    \item \texttt{POST pesanan.php} dengan header \texttt{Idempotency-Key} (\texttt{kirimPesananBaru}, baris 26--30)
+    \item \texttt{GET pesanan.php} dengan query opsional \texttt{sebelum}, \texttt{tanggal\_awal}, \texttt{tanggal\_akhir} (\texttt{ambilDaftarPesanan}, baris 32--37)
+    \item \texttt{GET pesanan.php?id=...} (\texttt{ambilDetailPesanan}, baris 39--42)
+    \item \texttt{PATCH pesanan.php?id=...} (\texttt{ubahStatusPesanan}, baris 44--48)
+\end{itemize}
+
+Seluruh panggilan dibungkus oleh \texttt{panggilApiDenganAman()} pada \texttt{PenerjemahKegagalan.kt} (baris 23--70). Baris 24--31 memeriksa \texttt{respons.isSuccessful \&\& isiRespons != null} dan mengembalikan \texttt{HasilApi.Berhasil(isiRespons, respons.code())}. Jika gagal jaringan (\texttt{IOException}, baris 32--37), dikembalikan \texttt{HasilApi.Gagal} bertipe \texttt{JenisKegagalan.KONEKSI}. Kode HTTP error (400, 401, 404, 409, 415, 422, 500) dipetakan menjadi pesan bahasa Indonesia pada \texttt{terjemahkanKodeHttp()} (baris 50--59), termasuk pembacaan field JSON \texttt{"pesan"} untuk status \texttt{422} pada \texttt{bacaPesanServer()} (baris 62--70).
+
+\section{Model Pesanan dan Aturan Status}
+Pada \texttt{Pesanan.kt} (baris 10--38), field \texttt{totalRupiah} (baris 22) dan \texttt{daftarItem} (baris 24) bertipe \textit{nullable} karena tidak dikirim oleh endpoint daftar pesanan. Properti turunan \texttt{statusPesanan} (baris 26) mengonversi string API menjadi enum \texttt{StatusPesanan} (\texttt{StatusPesanan.kt}, baris 7--23). Fungsi \texttt{statusTujuanYangBoleh()} (baris 13--17) menjadi sumber kebenaran tunggal aturan transisi:
+\begin{align*}
+    \texttt{BARU} &\rightarrow \{\texttt{DIPROSES},\ \texttt{DIBATALKAN}\} \\
+    \texttt{DIPROSES} &\rightarrow \{\texttt{SELESAI}\} \\
+    \texttt{SELESAI},\ \texttt{DIBATALKAN} &\rightarrow \emptyset
+\end{align*}
+
+\section{Alur Layar Masuk dan Navigasi Utama}
+Pada \texttt{MasukViewModel.kt} (baris 23--41), fungsi \texttt{masuk()} menolak input kosong (baris 24--27), menyimpan kredensial sementara (baris 30), lalu mengujinya dengan memanggil \texttt{repositoriPesanan.ambilDaftarPesanan()} (baris 33). Bila gagal, \texttt{PenyimpanAkun.hapus()} dipanggil di baris 36 agar sesi tidak tersimpan secara tidak sah. Setelah berhasil, \texttt{MasukActivity} membuka \texttt{UtamaActivity} (\texttt{UtamaActivity.kt}, baris 24--62) yang juga memvalidasi ulang \texttt{PenyimpanAkun.sudahMasuk()} (baris 28--31) bila proses aplikasi sempat dimatikan oleh sistem operasi Android.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.62cm, scale=0.92, transform shape]
+    \node (start) [fcstart] {Pengguna menekan tombol Masuk};
+    \node (cek) [fcdec, below=of start] {Username/sandi\\kosong?};
+    \node (err1) [fcproc, right=1.6cm of cek, text width=3.8cm] {Set \texttt{KeadaanMasuk.Gagal}\\(pesan wajib diisi)};
+    \node (simpan) [fcproc, below=of cek] {Simpan sementara di \texttt{PenyimpanAkun}\\Set \texttt{KeadaanMasuk.Memuat}};
+    \node (req) [fcio, below=of simpan] {\texttt{GET pesanan.php}\\(dengan header Basic Auth)};
+    \node (okcek) [fcdec, below=of req] {HTTP 2xx\\\& body valid?};
+    \node (hapus) [fcproc, right=1.6cm of okcek, text width=3.9cm] {Panggil \texttt{PenyimpanAkun.hapus()}\\Terjemahkan error (401/IO/dll.)\\Set \texttt{KeadaanMasuk.Gagal}};
+    \node (utama) [fcstart, below=of okcek] {Set \texttt{KeadaanMasuk.Berhasil}\\Pindah ke \texttt{UtamaActivity}};
+
+    \draw [fcarrow] (start) -- (cek);
+    \draw [fcarrow] (cek) -- node[fclabel, above] {Ya} (err1);
+    \draw [fcarrow] (cek) -- node[fclabel, right] {Tidak} (simpan);
+    \draw [fcarrow] (simpan) -- (req);
+    \draw [fcarrow] (req) -- (okcek);
+    \draw [fcarrow] (okcek) -- node[fclabel, above] {Tidak} (hapus);
+    \draw [fcarrow] (okcek) -- node[fclabel, right] {Ya} (utama);
+\end{tikzpicture}
+\caption{Flowchart proses autentikasi dan penanganan error pada Layar Masuk}
+\label{fig:fc-masuk}
+\end{figure}
+
+% ============================================================================
+% BAB 3: MODUL MENU DAN PESANAN BARU
+% ============================================================================
+\chapter{Modul Menu dan Pesanan Baru}
+
+\section{Modul Menu (\texttt{ui/menu})}
+Modul Menu menjadi pola acuan bagi modul lain di RestoranApp:
+\begin{itemize}[leftmargin=1.5em]
+    \item \texttt{KeadaanMenu.kt} (baris 9--14): Membungkus seluruh keadaan layar (\texttt{sedangMemuat}, \texttt{sudahPernahDimuat}, \texttt{daftarMakanan}, \texttt{pesanKesalahan}) dalam satu \texttt{data class} imutabel.
+    \item \texttt{MenuViewModel.kt} (baris 18--40): Memanggil \texttt{muatMenu()} otomatis pada blok \texttt{init}. Baris 24 mencegah pemanggilan ganda saat \texttt{sedangMemuat == true}. Saat gagal (baris 34--37), \texttt{keadaanSaatIni.copy(...)} mempertahankan \texttt{daftarMakanan} lama agar tampilan tidak kosong mendadak.
+    \item \texttt{LayarMenuFragment.kt} (baris 36--56): Mengamati \texttt{viewModel.keadaan}, mengatur visibilitas indikator pemuatan, \texttt{RecyclerView}, teks kosong, dan bilah kesalahan yang dilengkapi tombol \textit{Coba lagi}.
+    \item \texttt{AdapterMenu.kt} (baris 12--36): Menggunakan \texttt{ListAdapter} + \texttt{DiffUtil.ItemCallback} berbasis \texttt{kodeMakanan} untuk pembaruan daftar yang efisien serta memformat harga melalui \texttt{formatRupiah()}.
+\end{itemize}
+
+\section{Modul Pesanan Baru (\texttt{ui/pesananbaru})}
+Modul Pesanan Baru memastikan data pesanan valid sebelum dikirim dan aman terhadap gangguan koneksi:
+\begin{itemize}[leftmargin=1.5em]
+    \item \texttt{ValidatorPesanan.kt} (baris 21--74):
+    \begin{itemize}
+        \item Baris 22--23 \& 71--74: Memeriksa nomor meja sebagai bilangan bulat pada rentang \texttt{1..999} (\texttt{BatasPesanan}).
+        \item Baris 36--63: Mengiterasi pilihan makanan; mengabaikan isian kosong atau \texttt{"0"} (baris 41); menolak bilangan tidak valid atau $< 1$ (baris 43--46); menggabungkan porsi jika kode makanan muncul lebih dari sekali lalu memvalidasi hasil gabungannya $\le 999$ (baris 48--52); serta memastikan jumlah jenis makanan antara 1 sampai 50 (baris 55--62).
+    \end{itemize}
+    \item \texttt{PesananBaruViewModel.kt} (baris 18--141):
+    \begin{itemize}
+        \item Baris 30--32 \& 97--105: \texttt{tentukanKunciIdempotensi()} membuat \texttt{UUID} baru hanya jika isi \texttt{PermintaanPesananBaru} berubah dari kiriman sebelumnya. Jika pengguna menekan \textit{Kirim ulang} dengan isi yang persis sama setelah koneksi putus, kunci yang sama dipakai kembali sehingga server tidak membuat pesanan ganda.
+        \item Baris 78--93: Membedakan kode HTTP \texttt{201} (pesanan baru) dan \texttt{200} (\texttt{KODE\_HTTP\_SUDAH\_TERCATAT}, baris 16 \& 85). Saat gagal karena \texttt{JenisKegagalan.KONEKSI} (baris 91), tombol berubah menjadi \textit{Kirim ulang}.
+    \end{itemize}
+    \item \texttt{LayarPesananBaruFragment.kt} (baris 18): Menggunakan \texttt{activityViewModels()} agar isian formulir dan kunci idempotensi tetap terjaga meski pengguna berpindah tab navigasi.
+\end{itemize}
+
+\begin{algorithm}[H]
+\caption{Validasi Pesanan dan Pengiriman Idempoten (\texttt{ValidatorPesanan} \& \texttt{PesananBaruViewModel})}
+\label{alg:pesanan-baru}
+\begin{algorithmic}[1]
+\Require \texttt{nomorMejaTeks}, \texttt{daftarPilihan}, \texttt{kunciAktif}, \texttt{permintaanTerakhir}
+\Ensure Status hasil pesanan tercatat atau pesan kesalahan validasi/jaringan
+\If{\texttt{sedangMengirim} = \texttt{true}}
+    \State \Return \Comment{Cegah klik ganda}
+\EndIf
+\State $\texttt{meja} \gets \text{ParseInt}(\texttt{nomorMejaTeks})$ jika berada pada $[1, 999]$, selain itu $\texttt{null}$
+\State $\texttt{porsiPerKode} \gets \text{LinkedHashMap kosong}$
+\ForAll{$\texttt{pilihan} \in \texttt{daftarPilihan}$}
+    \If{$\texttt{pilihan.porsi}$ kosong atau sama dengan \texttt{"0"}}
+        \State lanjut ke iterasi berikutnya
+    \EndIf
+    \State $p \gets \text{ParseInt}(\texttt{pilihan.porsi})$
+    \If{$p = \texttt{null}$ \textbf{atau} $p < 1$}
+        \State \Return \texttt{TidakValid}(\text{"Porsi tidak valid"})
+    \EndIf
+    \State $\texttt{gabungan} \gets \texttt{porsiPerKode}[\texttt{kode}] + p$
+    \If{$\texttt{gabungan} > 999$}
+        \State \Return \texttt{TidakValid}(\text{"Total porsi melebihi 999"})
+    \EndIf
+    \State $\texttt{porsiPerKode}[\texttt{kode}] \gets \texttt{gabungan}$
+\EndFor
+\If{$\texttt{meja} = \texttt{null}$ \textbf{atau} $\texttt{porsiPerKode}$ kosong \textbf{atau} $|\texttt{porsiPerKode}| > 50$}
+    \State \Return \texttt{TidakValid}(\text{pesan kesalahan terkait})
+\EndIf
+\State $\texttt{permintaan} \gets \text{PermintaanPesananBaru}(\texttt{meja}, \texttt{porsiPerKode})$
+\If{$\texttt{kunciAktif} \neq \texttt{null}$ \textbf{dan} $\texttt{permintaan} = \texttt{permintaanTerakhir}$}
+    \State $\texttt{kunci} \gets \texttt{kunciAktif}$ \Comment{Pakai ulang kunci idempotensi}
+\Else
+    \State $\texttt{kunci} \gets \text{UUID.randomUUID()}$
+    \State $\texttt{kunciAktif} \gets \texttt{kunci}$; $\texttt{permintaanTerakhir} \gets \texttt{permintaan}$
+\EndIf
+\State $\texttt{hasil} \gets \text{POST pesanan.php}(\text{header}=\texttt{kunci}, \text{body}=\texttt{permintaan})$
+\If{$\texttt{hasil}$ adalah \texttt{Berhasil}}
+    \State reset \texttt{kunciAktif} dan \texttt{permintaanTerakhir} menjadi \texttt{null}
+    \State $\texttt{duplikat} \gets (\texttt{hasil.kodeHttp} = 200)$
+    \State tampilkan ringkasan pesanan beserta catatan jika \texttt{duplikat} = \texttt{true}
+\Else
+    \State $\texttt{perluKirimUlang} \gets (\texttt{hasil.jenis} = \texttt{KONEKSI})$
+    \State tampilkan pesan error dan ubah label tombol jika \texttt{perluKirimUlang}
+\EndIf
+\end{algorithmic}
+\end{algorithm}
+
+% ============================================================================
+% BAB 4: MODUL RIWAYAT, DETAIL, DAN UBAH STATUS
+% ============================================================================
+\chapter{Modul Riwayat Pesanan, Detail, dan Ubah Status}
+
+\section{Pengelolaan State dan Paginasi Riwayat (\texttt{ui/riwayat})}
+Daftar riwayat pesanan menggunakan paginasi berbasis kursor (\texttt{sebelum\_berikutnya}) untuk mengambil maksimal 50 pesanan per halaman.
+
+\begin{lstlisting}[caption={Cuplikan \texttt{RiwayatViewModel.kt} (paginasi halaman berikutnya dan sinkronisasi pesanan)}, firstnumber=59]
+fun muatHalamanBerikutnya() {
+    val saatIni = _keadaan.value ?: return
+    val kursor = saatIni.idHalamanBerikutnya ?: return
+    if (saatIni.sedangMemuat || saatIni.sedangMemuatBerikutnya) return
+
+    _keadaan.value = saatIni.copy(
+        sedangMemuatBerikutnya = true,
+        pesanKesalahanMuatLagi = null
+    )
+
+    viewModelScope.launch {
+        when (val hasil = repositoriPesanan.ambilDaftarPesanan(idSebelum = kursor)) {
+            is HasilApi.Berhasil -> {
+                val terbaru = _keadaan.value ?: saatIni
+                val gabungan = (terbaru.daftarPesanan + hasil.data.daftarPesanan)
+                    .distinctBy { it.id }
+                val kursorBaru = hasil.data.idHalamanBerikutnya?.takeIf { it != kursor }
+                _keadaan.value = terbaru.copy(
+                    sedangMemuatBerikutnya = false,
+                    daftarPesanan = gabungan,
+                    idHalamanBerikutnya = kursorBaru,
+                    pesanKesalahanMuatLagi = null
+                )
+            }
+            is HasilApi.Gagal -> {
+                val terbaru = _keadaan.value ?: saatIni
+                _keadaan.value = terbaru.copy(
+                    sedangMemuatBerikutnya = false,
+                    pesanKesalahanMuatLagi = hasil.pesan
+                )
+            }
+        }
+    }
+}
+\end{lstlisting}
+
+Penjelasan baris demi baris pada modul Riwayat:
+\begin{itemize}[leftmargin=1.5em]
+    \item \texttt{KeadaanRiwayat.kt} (baris 9--25): Menyimpan status pemuatan awal (\texttt{sedangMemuat}), pemuatan halaman lanjutan (\texttt{sedangMemuatBerikutnya}), kursor \texttt{idHalamanBerikutnya}, \texttt{filterStatus}, serta properti terhitung \texttt{daftarTampil} (baris 19--24) yang menyaring \texttt{daftarPesanan} sesuai chip status terpilih.
+    \item \texttt{RiwayatViewModel.kt}:
+    \begin{itemize}
+        \item \texttt{muatDaftarAwal()} (baris 23--57): Memanggil \texttt{ambilDaftarPesanan()} tanpa kursor untuk mengambil halaman terbaru. Jika gagal, daftar lama tetap dipertahankan agar UI menampilkan banner \textit{Menampilkan data terakhir}.
+        \item \texttt{muatHalamanBerikutnya()} (baris 59--91): Baris 61--62 menjaga agar tidak ada panggilan paralel ganda atau panggilan tanpa kursor. Baris 73--74 menggabungkan hasil lama dan baru dengan \texttt{distinctBy \{ it.id \}} sehingga tidak muncul baris duplikat bila ada pesanan baru masuk di server di sela-sela paginasi. Baris 75 mencegah pengulangan kursor yang sama.
+        \item \texttt{perbaruiPesanan()} (baris 103--114): Dipanggil ketika lembar detail berhasil memuat data lengkap atau mengubah status, sehingga baris terkait di daftar Riwayat langsung diperbarui tanpa perlu memuat ulang seluruh halaman.
+    \end{itemize}
+    \item \texttt{AdapterRiwayat.kt} (baris 29--42): Menampilkan nomor meja, ID pesanan, lencana status berwarna (\texttt{GayaStatusPesanan.kt}, baris 11--28), dan waktu yang sudah dikonversi ke WIB lewat \texttt{PengolahWaktuWib.formatTampilanWib()}. Karena daftar API tidak membawa total, baris 38--39 hanya menampilkan nominal Rupiah jika \texttt{totalRupiah != null} (sudah pernah dibuka detailnya), dan selain itu menampilkan teks \textit{"Ketuk untuk lihat detail"}.
+    \item \texttt{LayarRiwayatFragment.kt} (baris 59--71): Memasang \texttt{RecyclerView.OnScrollListener} untuk memuat halaman berikutnya otomatis saat posisi terlihat mencapai 5 item sebelum akhir (\texttt{AMBANG\_MUAT\_BERIKUTNYA = 5}), dengan pengecekan \texttt{pesanKesalahanMuatLagi != null} (baris 64) agar tidak memicu \textit{retry loop} otomatis saat koneksi sedang putus.
+\end{itemize}
+
+\section{Detail Pesanan dan Ubah Status}
+Saat pengguna mengetuk salah satu kartu pesanan di Riwayat, \texttt{LayarRiwayatFragment.bukaDetailPesanan()} (baris 73--77) menampilkan \texttt{LembarDetailPesananFragment} (turunan \texttt{BottomSheetDialogFragment}) lewat \texttt{childFragmentManager}.
+
+\begin{lstlisting}[caption={Cuplikan \texttt{DetailPesananViewModel.kt} (validasi transisi dan PATCH ubah status)}, firstnumber=53]
+fun ubahStatus(statusBaru: StatusPesanan) {
+    val saatIni = _keadaan.value ?: return
+    val pesananSaatIni = saatIni.pesanan ?: return
+    if (saatIni.sedangMengubahStatus || saatIni.sedangMemuat) return
+
+    val tujuanBoleh = pesananSaatIni.statusPesanan?.statusTujuanYangBoleh().orEmpty()
+    if (statusBaru !in tujuanBoleh) return
+
+    _keadaan.value = saatIni.copy(
+        sedangMengubahStatus = true,
+        pesanKesalahanStatus = null,
+        statusBaruBerhasil = null
+    )
+
+    viewModelScope.launch {
+        when (val hasil = repositoriPesanan.ubahStatusPesanan(pesananSaatIni.id, statusBaru)) {
+            is HasilApi.Berhasil -> {
+                val pesananTerbaru = hasil.data.copy(
+                    dibuatPada = hasil.data.dibuatPada ?: pesananSaatIni.dibuatPada,
+                    daftarItem = hasil.data.daftarItem ?: pesananSaatIni.daftarItem,
+                    totalRupiah = hasil.data.totalRupiah ?: pesananSaatIni.totalRupiah
+                )
+                _keadaan.value = KeadaanDetailPesanan(
+                    pesanan = pesananTerbaru,
+                    statusBaruBerhasil = pesananTerbaru.statusPesanan ?: statusBaru
+                )
+            }
+            is HasilApi.Gagal -> {
+                val terbaru = _keadaan.value ?: saatIni
+                _keadaan.value = terbaru.copy(
+                    sedangMengubahStatus = false,
+                    pesanKesalahanStatus = hasil.pesan
+                )
+            }
+        }
+    }
+}
+\end{lstlisting}
+
+Penjelasan baris kode pada fitur Detail dan Ubah Status:
+\begin{itemize}[leftmargin=1.5em]
+    \item \texttt{DetailPesananViewModel.kt}:
+    \begin{itemize}
+        \item \texttt{muatJikaBelum()} (baris 21--25): Mencegah panggilan jaringan ulang saat rotasi layar bila detail ID yang sama sudah tersedia.
+        \item \texttt{muatDetail()} (baris 27--51): Memanggil \nolinkurl{repositoriPesanan.ambilDetailPesanan(idPesanan)} untuk memperoleh daftar \texttt{items} dan \texttt{totalRupiah}.
+        \item \texttt{ubahStatus()} (baris 53--88): Baris 58--59 memvalidasi ulang terhadap \texttt{statusTujuanYangBoleh()} sebelum mengirim \texttt{PATCH}. Saat sukses (baris 69--78), field \texttt{dibuatPada}, \texttt{daftarItem}, dan \texttt{totalRupiah} dipertahankan bila respons \texttt{PATCH} tidak menyertakannya secara lengkap.
+    \end{itemize}
+    \item \texttt{LembarDetailPesananFragment.kt}:
+    \begin{itemize}
+        \item Baris 30--31: Memegang \texttt{DetailPesananViewModel} miliknya sendiri sekaligus mengakses \texttt{RiwayatViewModel} milik parent fragment (\texttt{requireParentFragment()}) sehingga setiap detail yang dimuat atau status yang diubah langsung disinkronkan lewat \texttt{riwayatViewModel.perbaruiPesanan(pesanan)} (baris 90).
+        \item Baris 122--132: Menampilkan hanya tombol aksi yang sah: \textit{Proses pesanan} (\texttt{DIPROSES}), \textit{Selesaikan pesanan} (\texttt{SELESAI}), atau \textit{Batalkan pesanan} (\texttt{DIBATALKAN}), serta menonaktifkan semua tombol selama proses \texttt{PATCH} berlangsung.
+        \item Baris 135--155: \texttt{konfirmasiUbahStatus()} menampilkan dialog konfirmasi \texttt{MaterialAlertDialogBuilder} sebelum perubahan dieksekusi, karena perubahan status (khususnya pembatalan) tidak dapat dibatalkan kembali.
+    \end{itemize}
+    \item \texttt{AdapterItemPesanan.kt} (baris 31--46): Menampilkan nama makanan (fallback ke \texttt{kodeMakanan}), rincian \texttt{porsi} $\times$ \texttt{hargaSatuan}, serta subtotal (fallback ke \texttt{hargaSatuan * jumlahPorsi} bila \texttt{subtotalRupiah} bernilai \texttt{null}).
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.58cm, scale=0.88, transform shape]
+    \node (list) [fcstart] {Pengguna mengetuk pesanan di Riwayat};
+    \node (sheet) [fcproc, below=of list, text width=5.3cm] {Buka \texttt{LembarDetailPesananFragment}\\Panggil \texttt{GET pesanan.php?id=...}};
+    \node (okget) [fcdec, below=of sheet] {Detail\\berhasil dimuat?};
+    \node (errget) [fcproc, right=1.5cm of okget, text width=3.8cm] {Tampilkan pesan error\\\& tombol \textit{Coba lagi}};
+    \node (tampil) [fcproc, below=of okget] {Tampilkan item, total, waktu WIB\\Sinkronkan ke \texttt{RiwayatViewModel}\\Tampilkan tombol sesuai \texttt{statusTujuanYangBoleh()}};
+    \node (status) [fcdec, below=of tampil] {Status saat ini?};
+    \node (final) [fcproc, right=2.0cm of status, text width=3.6cm] {Tampilkan catatan:\\\textit{Status sudah final}};
+    \node (konf) [fcdec, below=of status] {Pengguna setuju\\dialog konfirmasi?};
+    \node (patch) [fcio, below=of konf] {\texttt{PATCH pesanan.php?id=...}\\dengan \texttt{statusBaru}};
+    \node (done) [fcstart, below=of patch] {Perbarui UI Detail \& sinkronkan\\status baru ke daftar Riwayat};
+
+    \draw [fcarrow] (list) -- (sheet);
+    \draw [fcarrow] (sheet) -- (okget);
+    \draw [fcarrow] (okget) -- node[fclabel, above] {Tidak} (errget);
+    \draw [fcarrow] (okget) -- node[fclabel, right] {Ya} (tampil);
+    \draw [fcarrow] (tampil) -- (status);
+    \draw [fcarrow] (status) -- node[fclabel, above] {Selesai/Batal} (final);
+    \draw [fcarrow] (status) -- node[fclabel, right] {Baru/Diproses} (konf);
+    \draw [fcarrow] (konf) -- node[fclabel, right] {Ya} (patch);
+    \draw [fcarrow] (konf.west) -- ++(-0.8,0) node[fclabel, above] {Batal} |- (tampil.west);
+    \draw [fcarrow] (patch) -- (done);
+\end{tikzpicture}
+\caption{Flowchart tampilan detail pesanan dan mesin perubahan status}
+\label{fig:fc-detail}
+\end{figure}
+
+\begin{algorithm}[H]
+\caption{Paginasi Riwayat dan Sinkronisasi Perubahan Status}
+\label{alg:riwayat-status}
+\begin{algorithmic}[1]
+\Require \texttt{keadaan} layar Riwayat, interaksi pengguna (gulir atau ubah status)
+\Ensure Daftar pesanan terpaginasi dan sinkron dengan perubahan status
+\Function{MuatHalamanBerikutnya}{}
+    \State $\texttt{kursor} \gets \texttt{keadaan.idHalamanBerikutnya}$
+    \If{$\texttt{kursor} = \texttt{null}$ \textbf{atau} $\texttt{sedangMemuat}$ \textbf{atau} $\texttt{sedangMemuatBerikutnya}$}
+        \State \Return
+    \EndIf
+    \State $\texttt{hasil} \gets \text{GET pesanan.php?sebelum=}\texttt{kursor}$
+    \If{$\texttt{hasil}$ adalah \texttt{Berhasil}}
+        \State $\texttt{daftarBaru} \gets \text{DistinctById}(\texttt{keadaan.daftarPesanan} + \texttt{hasil.data.daftarPesanan})$
+        \State $\texttt{kursorBaru} \gets \texttt{hasil.data.idHalamanBerikutnya}$ jika berbeda dari $\texttt{kursor}$, selain itu $\texttt{null}$
+        \State simpan \texttt{daftarBaru} dan \texttt{kursorBaru} ke \texttt{keadaan}
+    \Else
+        \State simpan \texttt{hasil.pesan} ke \texttt{pesanKesalahanMuatLagi}
+    \EndIf
+\EndFunction
+\Statex
+\Function{UbahStatusPesanan}{\texttt{pesanan}, \texttt{statusBaru}}
+    \If{$\texttt{statusBaru} \notin \texttt{pesanan.statusPesanan.statusTujuanYangBoleh()}$}
+        \State \Return \Comment{Transisi melanggar aturan API}
+    \EndIf
+    \State $\texttt{hasil} \gets \text{PATCH pesanan.php?id=}\texttt{pesanan.id}\text{ body=\{} \texttt{statusBaru} \text{\}}$
+    \If{$\texttt{hasil}$ adalah \texttt{Berhasil}}
+        \State gabungkan data respons dengan \texttt{dibuatPada}/\texttt{items}/\texttt{total} sebelumnya bila \texttt{null}
+        \State perbarui tampilan lembar detail dan panggil \nolinkurl{riwayatViewModel.perbaruiPesanan(pesananTerbaru)}
+    \Else
+        \State tampilkan pesan kesalahan beserta tombol \textit{Muat ulang} (mis. saat konflik 409)
+    \EndIf
+\EndFunction
+\end{algorithmic}
+\end{algorithm}
+
+% ============================================================================
+% BAB 5: KONVERSI WIB, STATISTIK, DAN LAPORAN PENJUALAN
+% ============================================================================
+\chapter{Konversi Waktu WIB, Statistik, dan Laporan Penjualan}
+
+\section{Konversi UTC ke WIB (\texttt{PengolahWaktuWib.kt})}
+Karena aplikasi mendukung \texttt{minSdk = 24} tanpa \textit{core library desugaring}, \texttt{PengolahWaktuWib.kt} menggunakan \texttt{SimpleDateFormat}, \texttt{Calendar}, dan \texttt{TimeZone} dengan instance baru per pemanggilan agar aman terhadap \textit{multithreading}.
+
+\begin{lstlisting}[caption={Cuplikan \texttt{PengolahWaktuWib.kt} (urai UTC, konversi WIB, dan penggeseran tanggal query API)}, firstnumber=21]
+private val POLA_ISO_UTC = listOf(
+    "yyyy-MM-dd'T'HH:mm:ss'Z'",
+    "yyyy-MM-dd'T'HH:mm:ssXXX",
+    "yyyy-MM-dd HH:mm:ss"
+)
+
+private val POLA_PECAHAN_DETIK = Regex("\\.\\d+(?=(Z|[+-]\\d{2}:?\\d{2}|$))")
+
+fun uraiWaktuUtcKeMillis(waktuUtc: String?): Long? {
+    val teks = waktuUtc?.trim().orEmpty()
+    if (teks.isEmpty()) return null
+    val teksNormal = POLA_PECAHAN_DETIK.replace(teks, "")
+
+    for (pola in POLA_ISO_UTC) {
+        val format = SimpleDateFormat(pola, Locale.US).apply {
+            isLenient = false
+            timeZone = ZONA_UTC
+        }
+        val posisi = ParsePosition(0)
+        val tanggal = format.parse(teksNormal, posisi)
+        if (tanggal != null && posisi.index == teksNormal.length) {
+            return tanggal.time
+        }
+    }
+    return null
+}
+\end{lstlisting}
+
+Penjelasan baris kode kunci:
+\begin{itemize}[leftmargin=1.5em]
+    \item Baris 27 \& 32: Regex \texttt{POLA\_PECAHAN\_DETIK} menormalisasi pecahan detik dengan panjang berapa pun (milidetik/mikrodetik) tanpa mengubah indikator zona waktu di belakangnya.
+    \item Baris 34--43: Mem-parse ketat (\texttt{isLenient = false}) dalam zona \texttt{UTC} dan memverifikasi seluruh panjang string terbaca (\texttt{posisi.index == teksNormal.length}).
+    \item \texttt{keTanggalWib()} (baris 48--51): Mengubah epoch millis menjadi kunci tanggal \texttt{"yyyy-MM-dd"} pada zona \texttt{Asia/Jakarta} (WIB). Sebagai contoh, \texttt{"2026-12-04T17:00:00Z"} dikonversi menjadi \texttt{"2026-12-05"}.
+    \item \texttt{tanggalAwalUntukQueryApi()} (baris 84--85): Menggeser \texttt{tanggalAwalWib} mundur 1 hari (\texttt{geserTanggalWib(..., -1)}). Langkah ini krusial karena rentang satu hari WIB tanggal $D$ ($\text{00:00:00}..\text{23:59:59 WIB}$) setara dengan $[D-1\text{ 17:00:00Z},\ D\text{ 16:59:59Z}]$. Dengan meminta \texttt{tanggal\_awal = D - 1} dan \texttt{tanggal\_akhir = D}, lalu menyaring ketat via \texttt{apakahDalamRentangWib()} (baris 88--95), tidak ada transaksi dini hari WIB yang terlewat dan tidak ada transaksi hari esok yang ikut terhitung.
+\end{itemize}
+
+\begin{algorithm}[H]
+\caption{Konversi Waktu UTC ke WIB dan Penyaringan Rentang Tanggal (\texttt{PengolahWaktuWib})}
+\label{alg:wib}
+\begin{algorithmic}[1]
+\Require \texttt{waktuUtc}, \texttt{tanggalAwalWib}, \texttt{tanggalAkhirWib}
+\Ensure \texttt{true} jika waktu berada pada rentang WIB inklusif, selain itu \texttt{false}
+\State $\texttt{teks} \gets \text{Trim}(\texttt{waktuUtc})$
+\If{$\texttt{teks}$ kosong}
+    \State \Return \texttt{false}
+\EndIf
+\State hapus pecahan detik pada \texttt{teks} menggunakan \texttt{POLA\_PECAHAN\_DETIK}
+\State $\texttt{millis} \gets \text{ParseKetatZonaUTC}(\texttt{teks})$
+\If{$\texttt{millis} = \texttt{null}$}
+    \State \Return \texttt{false}
+\EndIf
+\State $\texttt{tanggalWib} \gets \text{Format}(\texttt{millis}, \text{"yyyy-MM-dd"}, \text{TimeZone="Asia/Jakarta"})$
+\State \Return $(\texttt{tanggalWib} \ge \texttt{tanggalAwalWib}) \land (\texttt{tanggalWib} \le \texttt{tanggalAkhirWib})$
+\end{algorithmic}
+\end{algorithm}
+
+\section{Pengambilan Multi-Halaman dan Detail Paralel (\texttt{StatistikViewModel.kt})}
+Karena daftar pesanan tidak memuat total rupiah dan setiap halaman dibatasi 50 baris, \texttt{StatistikViewModel.kt} menjalankan pipeline dua tahap:
+
+\begin{enumerate}[leftmargin=1.5em]
+    \item \textbf{Tahap 1 -- Penelusuran seluruh halaman} (\texttt{ambilSemuaHalamanPesanan}, baris 151--183): Mengulang pemanggilan \texttt{ambilDaftarPesanan(idSebelum, tanggalAwalApi, tanggalAkhirWib)} hingga \texttt{idHalamanBerikutnya == null}, dilengkapi himpunan \texttt{kursorSudahDipakai} dan batas \texttt{BATAS\_MAKSIMAL\_HALAMAN = 100} untuk mencegah \textit{infinite loop}.
+    \item \textbf{Tahap 2 -- Penyaringan WIB \& pengambilan detail terkendali} (baris 112--123 \& 189--222):
+    \begin{itemize}
+        \item Daftar pesanan disaring lebih dulu dengan \texttt{PenghitungStatistik.saringPesananDalamRentangWib()} agar pesanan di luar rentang WIB tidak memicu panggilan detail yang mubazir.
+        \item Hanya pesanan non-batal (\texttt{statusPesanan != DIBATALKAN}) yang belum memiliki \texttt{totalRupiah}/\texttt{daftarItem} yang diambil detailnya.
+        \item Pengambilan detail dijalankan secara paralel menggunakan \texttt{async}/\texttt{awaitAll} yang dibatasi oleh \texttt{Semaphore(5)} (\texttt{KONKURENSI\_DETAIL\_MAKSIMAL = 5}) agar cepat namun tidak membebani server. Setiap detail yang selesai memperbarui \texttt{progresDetailSelesai/progresDetailTotal} di UI.
+        \item Bila sebagian detail gagal dimuat, jumlahnya dicatat pada \texttt{jumlahDetailGagal} dan ditampilkan sebagai banner peringatan.
+    \end{itemize}
+\end{enumerate}
+
+\section{Perhitungan Statistik (\texttt{PenghitungStatistik.kt}) dan Ekspor Laporan (\texttt{PembuatLaporan.kt})}
+\begin{itemize}[leftmargin=1.5em]
+    \item \texttt{PenghitungStatistik.hitung()} (baris 72--166):
+    \begin{itemize}
+        \item Menggabungkan data daftar dengan peta \texttt{detailPerId} dan mengurutkan pesanan dari ID terbaru (baris 79--81).
+        \item Menghitung jumlah masing-masing status (\texttt{BARU}, \texttt{DIPROSES}, \texttt{SELESAI}, \texttt{DIBATALKAN}).
+        \item Memisahkan \textbf{Pendapatan Selesai} (hanya dari pesanan \texttt{SELESAI}), \textbf{Nilai Pesanan Aktif} (\texttt{BARU + DIPROSES}), dan \textbf{Total Non-Batal} (jumlah keduanya). Pesanan \texttt{DIBATALKAN} dikecualikan dari seluruh perhitungan pendapatan maupun porsi menu.
+        \item Menghitung rata-rata per pesanan selesai hanya dari pesanan selesai yang totalnya berhasil dimuat (baris 129--133) sehingga aman dari pembagian nol.
+        \item Mengagregasi \texttt{rekapMenu} berdasarkan \texttt{kodeMakanan} lalu mengurutkannya berdasarkan \texttt{totalPorsi} menurun, \texttt{totalPendapatanRupiah} menurun, dan \texttt{namaMakanan} menaik (baris 135--148).
+        \item Mengelompokkan \texttt{rekapHarian} berdasarkan tanggal WIB (\texttt{keTanggalWib}) yang diurutkan dari tanggal terbaru (baris 150--152).
+    \end{itemize}
+    \item \texttt{PembuatLaporan.kt} (baris 12--137) \& \texttt{LayarStatistikFragment.kt} (baris 209--266):
+    \begin{itemize}
+        \item \texttt{buatLaporanTeks()} (baris 31--88): Menyusun laporan teks terstruktur mencakup periode WIB, ringkasan pesanan, pendapatan, catatan jika ada detail gagal, rekap harian, rekap menu terlaris, dan daftar transaksi. Dapat dipratinjau di dialog, dibagikan lewat \texttt{Intent.ACTION\_SEND}, atau disalin ke \texttt{ClipboardManager}.
+        \item \texttt{buatLaporanCsv()} (baris 90--122): Menghasilkan berkas CSV berawalan \texttt{UTF-8 BOM} (\texttt{\textbackslash uFEFF}) agar kompatibel dengan Microsoft Excel/Google Sheets, dengan fungsi \texttt{escapeCsv()} sesuai standar RFC 4180 (mengapit koma/tanda kutip). Penyimpanan file di Android menggunakan \texttt{ActivityResultContracts.CreateDocument("text/csv")} (Storage Access Framework) sehingga tidak membutuhkan izin penyimpanan manual.
+    \end{itemize}
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.6cm, scale=0.9, transform shape]
+    \node (start) [fcstart] {Pengguna memilih periode WIB\\(Hari ini / Kemarin / 7 Hari / Tanggal)};
+    \node (geser) [fcproc, below=of start, text width=5.6cm] {Hitung \texttt{tanggalAwalApi = tanggalAwalWib - 1 hari}\\Batalkan \texttt{Job} lama jika masih berjalan};
+    \node (loop) [fcio, below=of geser, text width=5.0cm] {Loop \texttt{GET pesanan.php}\\(\texttt{sebelum}, \texttt{tanggal\_awal}, \texttt{tanggal\_akhir})};
+    \node (next) [fcdec, below=of loop] {\texttt{idHalamanBerikutnya}\\$\neq$ \texttt{null}?};
+    \node (filter) [fcproc, below=of next, text width=5.6cm] {Konversi \texttt{dibuatPada} (UTC $\rightarrow$ WIB)\\Saring ketat pada [\texttt{tanggalAwalWib}, \texttt{tanggalAkhirWib}]};
+    \node (det) [fcio, below=of filter, text width=5.0cm] {Ambil detail pesanan non-batal\\paralel dengan \texttt{Semaphore(5)}\\Perbarui progres UI (\texttt{selesai/total})};
+    \node (calc) [fcproc, below=of det, text width=5.6cm] {\texttt{PenghitungStatistik.hitung()}\\(Omzet, Status, Rekap Harian, Menu Terlaris)};
+    \node (out) [fcstart, below=of calc] {Tampilkan Statistik \& Aksi Laporan\\(Pratinjau / Bagikan / Salin / Ekspor CSV)};
+
+    \draw [fcarrow] (start) -- (geser);
+    \draw [fcarrow] (geser) -- (loop);
+    \draw [fcarrow] (loop) -- (next);
+    \draw [fcarrow] (next.east) -- ++(1.3,0) node[fclabel, pos=0.5, above] {Ya} |- (loop.east);
+    \draw [fcarrow] (next) -- node[fclabel, right] {Tidak} (filter);
+    \draw [fcarrow] (filter) -- (det);
+    \draw [fcarrow] (det) -- (calc);
+    \draw [fcarrow] (calc) -- (out);
+\end{tikzpicture}
+\caption{Flowchart pengolahan statistik harian/rentang berbasis WIB dan laporan penjualan}
+\label{fig:fc-statistik}
+\end{figure}
+
+\begin{algorithm}[H]
+\caption{Pengambilan Multi-Halaman, Detail Paralel, dan Perhitungan Statistik WIB (\texttt{StatistikViewModel} \& \texttt{PenghitungStatistik})}
+\label{alg:statistik}
+\begin{algorithmic}[1]
+\Require \texttt{tanggalAwalWib}, \texttt{tanggalAkhirWib}
+\Ensure Objek \texttt{RingkasanStatistik} untuk tampilan dan ekspor laporan
+\State $\texttt{tanggalAwalApi} \gets \text{GeserTanggal}(\texttt{tanggalAwalWib}, -1)$
+\State $\texttt{terkumpul} \gets []$; $\texttt{idSebelum} \gets \texttt{null}$; $\texttt{kursorTerpakai} \gets \emptyset$
+\Repeat
+    \State $\texttt{res} \gets \text{GET pesanan.php}(\texttt{idSebelum}, \texttt{tanggalAwalApi}, \texttt{tanggalAkhirWib})$
+    \If{$\texttt{res}$ adalah \texttt{Gagal}}
+        \State tampilkan pesan error dan \Return
+    \EndIf
+    \State tambahkan $\texttt{res.daftarPesanan}$ ke $\texttt{terkumpul}$
+    \State $\texttt{idSebelum} \gets \texttt{res.idHalamanBerikutnya}$
+\Until{$\texttt{idSebelum} = \texttt{null}$ \textbf{atau} $\texttt{idSebelum} \in \texttt{kursorTerpakai}$ \textbf{atau} halaman $= 100$}
+\State $\texttt{tersaring} \gets \{ p \in \text{DistinctById}(\texttt{terkumpul}) \mid \text{DalamRentangWib}(p.\texttt{dibuatPada}) \}$
+\State $\texttt{perluDetail} \gets \{ p \in \texttt{tersaring} \mid p.\texttt{status} \neq \texttt{DIBATALKAN} \land (p.\texttt{total} = \texttt{null} \lor p.\texttt{items} = \texttt{null}) \}$
+\State $\texttt{detailPerId} \gets \text{Map kosong}$; $\texttt{jumlahGagal} \gets 0$; $\texttt{semafor} \gets \text{Semaphore}(5)$
+\ForAll{$p \in \texttt{perluDetail}$ \textbf{secara paralel dengan izin} \texttt{semafor}}
+    \State $\texttt{d} \gets \text{GET pesanan.php?id=}p.\texttt{id}$
+    \If{$\texttt{d}$ adalah \texttt{Berhasil}}
+        \State $\texttt{detailPerId}[p.\texttt{id}] \gets \texttt{d.pesanan}$
+    \Else
+        \State $\texttt{jumlahGagal} \gets \texttt{jumlahGagal} + 1$
+    \EndIf
+    \State perbarui progres pemuatan UI
+\EndFor
+\State hitung jumlah per status, \texttt{pendapatanSelesai}, \texttt{nilaiAktif}, \texttt{rataRataSelesai}, \texttt{rekapMenu}, dan \texttt{rekapHarian} (WIB)
+\State \Return \texttt{RingkasanStatistik}
+\end{algorithmic}
+\end{algorithm}
+
+% ============================================================================
+% BAB 6: PENGUJIAN UNIT DAN KESIMPULAN
+% ============================================================================
+\chapter{Pengujian dan Kesimpulan}
+
+\section{Hasil Pengujian Unit (\textit{Unit Testing})}
+Pengujian dilakukan menggunakan JUnit 4 lewat perintah \texttt{./gradlew testDebugUnitTest}, disertai verifikasi paket debug (\texttt{assembleDebug}) dan analisis statis Android Lint (\texttt{lintDebug}). Seluruh 18 kasus uji lulus tanpa kegagalan, sebagaimana dirangkum pada Tabel~\ref{tab:pengujian}.
+
+\begin{table}[H]
+\centering
+\caption{Ringkasan hasil pengujian unit RestoranApp}
+\label{tab:pengujian}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{>{\ttfamily\small}l c X c}
+\toprule
+\normalfont\textbf{Kelas Pengujian} & \textbf{Jumlah} & \textbf{Aspek yang Diuji} & \textbf{Status} \\
+\midrule
+ValidatorPesananTest & 6 & Validasi nomor meja 1--999, porsi 1--999, penolakan kosong/negatif, dan penggabungan porsi berkode sama. & Lulus \\
+PengolahWaktuWibTest & 6 & Pergantian tanggal UTC $\ge$ 17:00 ke hari berikutnya di WIB, format pecahan detik/spasi/offset, input tidak valid, geser tanggal lintas tahun, dan batas tengah malam WIB. & Lulus \\
+PenghitungStatistikTest & 3 & Penyaringan rentang WIB + deduplikasi, pemisahan pendapatan selesai/aktif/batal + peringkat menu terlaris, dan pengelompokan rekap harian WIB. & Lulus \\
+PembuatLaporanTest & 2 & Penamaan file CSV harian vs rentang, isi laporan teks WIB, UTF-8 BOM, dan escaping koma RFC 4180 pada CSV. & Lulus \\
+ExampleUnitTest & 1 & Uji dasar konfigurasi JUnit proyek. & Lulus \\
+\midrule
+\normalfont\textbf{Total} & \textbf{18} & \textbf{Build \texttt{assembleDebug} \& \texttt{lintDebug} bersih tanpa error} & \textbf{100\%} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Kesimpulan}
+Seluruh fitur aplikasi \textbf{RestoranApp} (Masuk, Menu, Pesanan Baru, Riwayat Berhalaman, Detail + Ubah Status, Statistik Harian/Rentang WIB, dan Ekspor Laporan) telah selesai diimplementasikan secara modular sesuai arsitektur MVVM. Dua kendala utama REST API---ketiadaan field total pada daftar pesanan serta perbedaan zona waktu UTC terhadap WIB---telah ditangani secara akurat melalui pengambilan detail paralel terkendali (\texttt{Semaphore}) dan konversi zona waktu \texttt{Asia/Jakarta} dengan penggeseran \texttt{tanggal\_awal} query API serta penyaringan ketat di sisi klien.
+
+\end{document}

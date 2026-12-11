@@ -32,7 +32,76 @@
     <string name="catatan_pesanan_sudah_tercatat">Pesanan ini sudah tercatat sebelumnya, jadi tidak dibuat dua kali.</string>
     <string name="tombol_buat_pesanan_baru">Buat pesanan baru</string>
 
-    <!-- Layar yang belum dikerjakan -->
-    <string name="layar_riwayat_belum_dibuat">Layar Riwayat belum dikerjakan</string>
-    <string name="layar_statistik_belum_dibuat">Layar Statistik belum dikerjakan</string>
+    <!-- Layar Riwayat -->
+    <string name="judul_riwayat">Riwayat Pesanan</string>
+    <string name="tombol_muat_ulang">Muat ulang</string>
+    <string name="tombol_muat_lebih_banyak">Muat lebih banyak</string>
+    <string name="filter_semua">Semua</string>
+    <string name="filter_baru">Baru</string>
+    <string name="filter_diproses">Diproses</string>
+    <string name="filter_selesai">Selesai</string>
+    <string name="filter_dibatalkan">Dibatalkan</string>
+    <string name="format_nomor_meja">Meja %1$d</string>
+    <string name="format_id_pesanan">Pesanan #%1$d</string>
+    <string name="petunjuk_lihat_detail">Ketuk untuk lihat detail</string>
+    <string name="pesan_riwayat_kosong">Belum ada riwayat pesanan.</string>
+    <string name="pesan_filter_riwayat_kosong">Tidak ada pesanan dengan status %1$s pada data yang dimuat.</string>
+
+    <!-- Detail Pesanan & Ubah Status -->
+    <string name="judul_detail_pesanan">Detail Pesanan #%1$d</string>
+    <string name="label_detail_meja">Nomor meja</string>
+    <string name="label_detail_waktu">Waktu pesanan</string>
+    <string name="label_detail_status">Status</string>
+    <string name="judul_daftar_item_pesanan">Rincian makanan</string>
+    <string name="label_total_pesanan">Total pesanan</string>
+    <string name="format_rincian_porsi">%1$d porsi × %2$s</string>
+    <string name="format_rincian_porsi_tanpa_harga">%1$d porsi</string>
+    <string name="pesan_item_pesanan_kosong">Tidak ada rincian item.</string>
+    <string name="judul_ubah_status">Ubah status pesanan</string>
+    <string name="tombol_proses_pesanan">Proses pesanan</string>
+    <string name="tombol_selesaikan_pesanan">Selesaikan pesanan</string>
+    <string name="tombol_batalkan_pesanan">Batalkan pesanan</string>
+    <string name="catatan_status_final">Status pesanan sudah final dan tidak dapat diubah lagi.</string>
+    <string name="pesan_status_berhasil_diubah">Status pesanan diubah menjadi %1$s.</string>
+    <string name="judul_konfirmasi_ubah_status">Konfirmasi ubah status</string>
+    <string name="pesan_konfirmasi_ubah_status">Ubah status pesanan #%1$d menjadi %2$s?</string>
+    <string name="pesan_konfirmasi_batalkan">Batalkan pesanan #%1$d? Pesanan yang dibatalkan tidak dapat dikembalikan.</string>
+    <string name="tombol_ya_ubah">Ya, ubah</string>
+    <string name="tombol_ya_batalkan">Ya, batalkan</string>
+    <string name="tombol_batal">Batal</string>
+    <string name="tombol_tutup">Tutup</string>
+
+    <!-- Layar Statistik & Laporan -->
+    <string name="judul_statistik">Statistik &amp; Laporan</string>
+    <string name="periode_hari_ini">Hari ini</string>
+    <string name="periode_kemarin">Kemarin</string>
+    <string name="periode_tujuh_hari">7 hari</string>
+    <string name="periode_pilih_tanggal">Pilih tanggal</string>
+    <string name="label_periode_aktif">Periode: %1$s</string>
+    <string name="status_memuat_daftar_statistik">Memuat daftar pesanan…</string>
+    <string name="status_memuat_detail_statistik">Memuat detail pesanan (%1$d/%2$d)…</string>
+    <string name="pesan_statistik_kosong">Belum ada pesanan pada periode ini (WIB).</string>
+    <string name="peringatan_detail_gagal">%1$d detail pesanan gagal dimuat. Angka pendapatan dan rekap menu mungkin belum lengkap.</string>
+    <string name="label_pendapatan_selesai">Pendapatan (Selesai)</string>
+    <string name="label_nilai_aktif">Pesanan aktif (Baru &amp; Diproses)</string>
+    <string name="label_total_omzet_non_batal">Total non-batal</string>
+    <string name="label_rata_rata_selesai">Rata-rata selesai</string>
+    <string name="label_total_porsi">Total porsi</string>
+    <string name="judul_rincian_status">Rincian status</string>
+    <string name="judul_rekap_harian">Rekap harian (WIB)</string>
+    <string name="judul_rekap_menu">Menu terlaris (non-batal)</string>
+    <string name="judul_laporan_penjualan">Laporan penjualan</string>
+    <string name="catatan_laporan">Ekspor atau bagikan laporan periode ini berdasarkan waktu WIB.</string>
+    <string name="tombol_lihat_laporan">Pratinjau laporan</string>
+    <string name="tombol_bagikan_laporan">Bagikan teks</string>
+    <string name="tombol_salin_laporan">Salin</string>
+    <string name="tombol_ekspor_csv">Ekspor CSV</string>
+    <string name="judul_dialog_laporan">Pratinjau Laporan</string>
+    <string name="pesan_laporan_disalin">Laporan disalin ke papan klip.</string>
+    <string name="pesan_csv_tersimpan">Laporan CSV berhasil disimpan.</string>
+    <string name="pesan_csv_gagal">Gagal menyimpan file CSV: %1$s</string>
+    <string name="format_porsi_terjual">%1$d porsi</string>
+    <string name="format_ringkas_harian">%1$d pesanan (%2$d selesai, %3$d batal)</string>
+    <string name="pesan_rekap_menu_kosong">Belum ada data rincian menu pada periode ini.</string>
+    <string name="judul_bagikan_laporan">Bagikan laporan penjualan</string>
 </resources>

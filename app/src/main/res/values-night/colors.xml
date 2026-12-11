@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Warna lencana status pesanan (tema gelap) -->
+    <color name="status_baru_latar">#FF102A43</color>
+    <color name="status_baru_teks">#FF90CAF9</color>
+    <color name="status_diproses_latar">#FF3E2723</color>
+    <color name="status_diproses_teks">#FFFFCC80</color>
+    <color name="status_selesai_latar">#FF1B3A24</color>
+    <color name="status_selesai_teks">#FFA5D6A7</color>
+    <color name="status_dibatalkan_latar">#FF4A151B</color>
+    <color name="status_dibatalkan_teks">#FFEF9A9A</color>
+    <color name="status_lain_latar">#FF263238</color>
+    <color name="status_lain_teks">#FFCFD8DC</color>
+</resources>
