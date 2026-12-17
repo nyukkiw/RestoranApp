@@ -10,6 +10,7 @@ enum class StatusPesanan(val nilaiDiApi: String) {
     SELESAI("selesai"),
     DIBATALKAN("dibatalkan");
 
+    /** Mengembalikan daftar status tujuan yang diperbolehkan dari status saat ini. */
     fun statusTujuanYangBoleh(): List<StatusPesanan> = when (this) {
         BARU -> listOf(DIPROSES, DIBATALKAN)
         DIPROSES -> listOf(SELESAI)

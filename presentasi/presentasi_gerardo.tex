@@ -1,0 +1,372 @@
+\documentclass[aspectratio=169,11pt,xcolor=table]{beamer}
+
+% ============================================================================
+% Paket & Pengaturan Dasar
+% ============================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[indonesian]{babel}
+\usepackage{lmodern}
+\usepackage[scaled=0.92]{inconsolata}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc}
+
+% ============================================================================
+% Palet Warna & Tema (Serasi dengan Contoh Slide)
+% ============================================================================
+\definecolor{unguUtama}{RGB}{91,55,168}
+\definecolor{unguMuda}{RGB}{243,238,249}
+\definecolor{unguAksen}{RGB}{199,179,235}
+\definecolor{gelapTeks}{RGB}{24,24,32}
+\definecolor{abuTeks}{RGB}{90,95,105}
+\definecolor{kartuGelap}{RGB}{22,22,30}
+\definecolor{garisBingkai}{RGB}{170,165,185}
+
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{%
+    \leavevmode%
+    \hbox{%
+        \begin{beamercolorbox}[wd=.75\paperwidth,ht=2.2ex,dp=1.0ex,leftskip=0.6cm]{author in head/foot}%
+            \tiny\color{abuTeks}RestoranApp -- Gerardo Mayella Ardianta (2335314003)
+        \end{beamercolorbox}%
+        \begin{beamercolorbox}[wd=.25\paperwidth,ht=2.2ex,dp=1.0ex,right,rightskip=0.6cm]{date in head/foot}%
+            \tiny\color{abuTeks}\insertframenumber\ / \inserttotalframenumber
+        \end{beamercolorbox}%
+    }%
+    \vskip2pt%
+}
+
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{normal text}{fg=gelapTeks}
+\setbeamercolor{frametitle}{fg=gelapTeks}
+\setbeamerfont{frametitle}{size=\Large, series=\bfseries}
+\setbeamertemplate{frametitle}{%
+    \vspace*{0.14cm}%
+    \insertframetitle%
+    \par\vspace*{0.02cm}%
+}
+\sloppy
+\emergencystretch=3em
+
+% ============================================================================
+% Komponen Bantu: Ruang Tangkapan Layar + Lencana Nomor
+% ============================================================================
+% Jika berkas gambar tersedia di folder yang sama, gambar otomatis dimuat.
+% Jika belum ada, ditampilkan kotak ruang kosong sebagai tempat tangkapan layar.
+\newcommand{\ruangscreenshot}[6]{%
+    % #1: nama berkas gambar (opsional)
+    % #2: label judul layar
+    % #3: tinggi kotak (misal 5.85cm)
+    % #4: lebar kotak cadangan (misal 2.68cm)
+    % #5: daftar posisi y & nomor badge, misal {0.93/1, 0.87/2, 0.60/3, 0.17/4}
+    % #6: lebar maksimum gambar
+    \begin{tikzpicture}
+        \IfFileExists{#1}{%
+            \node[
+                draw=garisBingkai,
+                line width=0.7pt,
+                inner sep=0pt
+            ] (kotak) {%
+                \includegraphics[width=#6, height=#3, keepaspectratio]{#1}%
+            };
+        }{%
+            \node[
+                draw=garisBingkai,
+                dashed,
+                line width=0.9pt,
+                rounded corners=6pt,
+                fill=unguMuda!45,
+                minimum width=#4,
+                minimum height=#3,
+                inner sep=3pt,
+                align=center
+            ] (kotak) {};
+            \node[align=center, text width=2.45cm, font=\scriptsize\color{abuTeks}] at (kotak.center) {%
+                \textbf{Ruang Tangkapan Layar}\\[0.2cm]
+                {\color{unguUtama}\textbf{#2}}\\[0.25cm]
+                {\fontsize{5.5}{7}\selectfont Letakkan berkas:\\
+                \texttt{\detokenize{#1}}\\
+                atau tempelkan gambar\\
+                pada area ini.}
+            };
+        }
+
+        \foreach \pos/\angka in {#5} {%
+            \node[
+                circle,
+                fill=unguUtama,
+                text=white,
+                font=\scriptsize\bfseries,
+                minimum size=0.42cm,
+                inner sep=0pt
+            ] at ($(kotak.south east) + (0.35cm, \pos*#3)$) {\angka};
+        }
+    \end{tikzpicture}%
+}
+
+\newcommand{\badgebulat}{\textcolor{unguUtama}{\large$\bullet$}}
+\newcommand{\badgenomor}[1]{\textcolor{unguUtama}{\bfseries #1}}
+\newcommand{\kode}[1]{{\ttfamily\scriptsize #1}}
+\newcommand{\fungsi}[1]{{\ttfamily\bfseries\scriptsize #1}}
+\newcommand{\berkas}[1]{{\sffamily\scriptsize #1}}
+
+\begin{document}
+
+% ============================================================================
+% SLIDE 1: HALAMAN JUDUL
+% ============================================================================
+\begin{frame}[plain]
+    \begin{columns}[c,onlytextwidth]
+        \column{0.68\textwidth}
+            {\small\bfseries\color{unguUtama} PRESENTASI TUGAS AKHIR PEMROGRAMAN ANDROID\par}
+            \vspace{0.35cm}
+            {\LARGE\bfseries\color{gelapTeks} Aplikasi Android RestoranApp\par}
+            \vspace{0.2cm}
+            {\large\bfseries Implementasi Fitur Riwayat, Detail Pesanan, Statistik WIB, dan Laporan Penjualan\par}
+            \vspace{0.55cm}
+            \begin{tabular}{@{}l@{\quad}l@{}}
+                \textbf{Penyaji} & : Gerardo Mayella Ardianta \\
+                \textbf{NIM} & : 2335314003 \\
+                \textbf{Program Studi} & : Informatika \\
+                \textbf{Fakultas} & : Sains dan Teknologi \\
+                \textbf{Universitas} & : Universitas Sanata Dharma, Yogyakarta \\
+            \end{tabular}
+        \column{0.30\textwidth}
+            \centering
+            \includegraphics[width=3.6cm]{logo_usd.png}
+    \end{columns}
+\end{frame}
+
+% ============================================================================
+% SLIDE 2: LAYAR RIWAYAT PESANAN
+% ============================================================================
+\begin{frame}{Layar Riwayat Pesanan}
+    \begin{columns}[T,onlytextwidth]
+        \column{0.25\textwidth}
+            \centering
+            \ruangscreenshot{ss_riwayat.png}{Layar Riwayat Pesanan}{5.95cm}{2.7cm}{0.945/1, 0.862/2, 0.63/3, 0.175/4}{2.75cm}
+
+        \column{0.73\textwidth}
+            \renewcommand{\arraystretch}{1.12}
+            \scriptsize
+            \begin{tabularx}{\textwidth}{@{}c >{\raggedright\arraybackslash}p{3.45cm} >{\raggedright\arraybackslash}X@{}}
+                \rowcolor{unguUtama}
+                \textcolor{white}{\textbf{No}} &
+                \textcolor{white}{\textbf{Elemen Antarmuka}} &
+                \textcolor{white}{\textbf{Implementasi Kode (Fungsi di Berkas)}} \\
+
+                \rowcolor{unguMuda}
+                \badgenomor{1} &
+                Tombol \textbf{Muat ulang} pada tajuk halaman &
+                \fungsi{muatDaftarAwal()} di \berkas{RiwayatViewModel} \\
+
+                \badgenomor{2} &
+                Chip filter status (\textit{Semua, Baru, Diproses, Selesai, Dibatalkan}) &
+                \fungsi{siapkanFilterStatus()} di \berkas{LayarRiwayatFragment} \& \fungsi{pilihFilterStatus()} di \berkas{RiwayatViewModel} \\
+
+                \rowcolor{unguMuda}
+                \badgenomor{3} &
+                Kartu pesanan (meja, status, ID, waktu WIB, petunjuk detail) &
+                \fungsi{tampilkan()} di \berkas{AdapterRiwayat} \& \fungsi{terapkanLencanaStatus()} di \berkas{GayaStatusPesanan} \\
+
+                \badgenomor{4} &
+                Tombol \textbf{Muat lebih banyak} \& gulir otomatis &
+                \fungsi{buatPendengarGulir()} di \berkas{LayarRiwayatFragment} \& \fungsi{muatHalamanBerikutnya()} di \berkas{RiwayatViewModel} \\
+
+                \rowcolor{unguMuda}
+                \badgebulat &
+                Proses di balik layar &
+                \fungsi{ambilDaftarPesanan()} di \berkas{RepositoriPesanan}, \fungsi{formatTampilanWib()} di \berkas{PengolahWaktuWib}, \fungsi{daftarTampil} di \berkas{KeadaanRiwayat} \\
+            \end{tabularx}
+    \end{columns}
+\end{frame}
+
+% ============================================================================
+% SLIDE 3: LEMBAR DETAIL PESANAN & UBAH STATUS
+% ============================================================================
+\begin{frame}{Detail Pesanan dan Ubah Status}
+    \begin{columns}[T,onlytextwidth]
+        \column{0.25\textwidth}
+            \centering
+            \ruangscreenshot{ss_detail.png}{Lembar Detail Pesanan}{5.95cm}{2.7cm}{0.59/1, 0.39/2, 0.245/3, 0.10/4}{2.75cm}
+
+        \column{0.73\textwidth}
+            \renewcommand{\arraystretch}{1.12}
+            \scriptsize
+            \begin{tabularx}{\textwidth}{@{}c >{\raggedright\arraybackslash}p{3.45cm} >{\raggedright\arraybackslash}X@{}}
+                \rowcolor{unguUtama}
+                \textcolor{white}{\textbf{No}} &
+                \textcolor{white}{\textbf{Elemen Antarmuka}} &
+                \textcolor{white}{\textbf{Implementasi Kode (Fungsi di Berkas)}} \\
+
+                \rowcolor{unguMuda}
+                \badgenomor{1} &
+                Identitas pesanan (ID, status, nomor meja, waktu WIB) &
+                \fungsi{tampilkanDetailPesanan()} di \berkas{LembarDetailPesananFragment} \\
+
+                \badgenomor{2} &
+                Rincian makanan (porsi $\times$ harga satuan \& subtotal) &
+                \fungsi{tampilkan()} di \berkas{AdapterItemPesanan} \\
+
+                \rowcolor{unguMuda}
+                \badgenomor{3} &
+                Total harga pesanan (dari endpoint detail) &
+                \fungsi{hitungTotalPesanan()} di \berkas{PenghitungStatistik} \& \fungsi{formatRupiah()} \\
+
+                \badgenomor{4} &
+                Tombol ubah status (\textit{Proses / Selesaikan / Batalkan}) &
+                \fungsi{konfirmasiUbahStatus()} di \berkas{LembarDetailPesananFragment} \& \fungsi{ubahStatus()} di \berkas{DetailPesananViewModel} \\
+
+                \rowcolor{unguMuda}
+                \badgebulat &
+                Proses di balik layar &
+                \fungsi{ambilDetailPesanan()} \& \fungsi{ubahStatusPesanan()} di \berkas{RepositoriPesanan}, \fungsi{statusTujuanYangBoleh()} di \berkas{StatusPesanan}, \fungsi{perbaruiPesanan()} di \berkas{RiwayatViewModel} \\
+            \end{tabularx}
+    \end{columns}
+\end{frame}
+
+% ============================================================================
+% SLIDE 4: LAYAR STATISTIK PENJUALAN (PERIODE, RINGKASAN, DAN LAPORAN)
+% ============================================================================
+\begin{frame}{Layar Statistik dan Laporan Penjualan}
+    \begin{columns}[T,onlytextwidth]
+        \column{0.25\textwidth}
+            \centering
+            \ruangscreenshot{ss_statistik.png}{Layar Statistik}{5.95cm}{2.7cm}{0.875/1, 0.70/2, 0.485/3, 0.255/4}{2.75cm}
+
+        \column{0.73\textwidth}
+            \renewcommand{\arraystretch}{1.12}
+            \scriptsize
+            \begin{tabularx}{\textwidth}{@{}c >{\raggedright\arraybackslash}p{3.45cm} >{\raggedright\arraybackslash}X@{}}
+                \rowcolor{unguUtama}
+                \textcolor{white}{\textbf{No}} &
+                \textcolor{white}{\textbf{Elemen Antarmuka}} &
+                \textcolor{white}{\textbf{Implementasi Kode (Fungsi di Berkas)}} \\
+
+                \rowcolor{unguMuda}
+                \badgenomor{1} &
+                Pilihan periode WIB (\textit{Hari ini, Kemarin, 7 hari, Pilih tanggal}) &
+                \fungsi{siapkanPilihanPeriode()} \& \fungsi{bukaPemilihTanggalWib()} di \berkas{LayarStatistikFragment} \\
+
+                \badgenomor{2} &
+                Kartu pendapatan (selesai, aktif, total non-batal, rata-rata) &
+                \fungsi{tampilkanRingkasan()} di \berkas{LayarStatistikFragment} \& \fungsi{hitung()} di \berkas{PenghitungStatistik} \\
+
+                \rowcolor{unguMuda}
+                \badgenomor{3} &
+                Total pesanan, total porsi, dan rincian jumlah per status &
+                \fungsi{tampilkanRingkasan()} di \berkas{LayarStatistikFragment} \\
+
+                \badgenomor{4} &
+                Aksi laporan (\textit{Pratinjau, Bagikan teks, Salin, Ekspor CSV}) &
+                \fungsi{tampilkanPratinjauLaporan()}, \fungsi{bagikanLaporanTeks()}, \fungsi{salinLaporanTeks()}, \fungsi{mulaiEksporCsv()} \\
+
+                \rowcolor{unguMuda}
+                \badgebulat &
+                Proses di balik layar &
+                \fungsi{ambilSemuaHalamanPesanan()} \& \fungsi{ambilDetailSecaraTerkendali()} di \berkas{StatistikViewModel} \\
+            \end{tabularx}
+    \end{columns}
+\end{frame}
+
+% ============================================================================
+% SLIDE 5: PRATINJAU LAPORAN, REKAP MENU, DAN KONVERSI WIB
+% ============================================================================
+\begin{frame}{Pratinjau Laporan Penjualan dan Konversi WIB}
+    \begin{columns}[T,onlytextwidth]
+        \column{0.25\textwidth}
+            \centering
+            \ruangscreenshot{ss_pratinjau_laporan.png}{Pratinjau Laporan}{5.95cm}{2.7cm}{0.66/1, 0.37/2, 0.23/3, 0.145/4}{2.75cm}
+
+        \column{0.73\textwidth}
+            \renewcommand{\arraystretch}{1.12}
+            \scriptsize
+            \begin{tabularx}{\textwidth}{@{}c >{\raggedright\arraybackslash}p{3.45cm} >{\raggedright\arraybackslash}X@{}}
+                \rowcolor{unguUtama}
+                \textcolor{white}{\textbf{No}} &
+                \textcolor{white}{\textbf{Elemen Antarmuka}} &
+                \textcolor{white}{\textbf{Implementasi Kode (Fungsi di Berkas)}} \\
+
+                \rowcolor{unguMuda}
+                \badgenomor{1} &
+                Ringkasan periode WIB, jumlah pesanan, dan pendapatan &
+                \fungsi{buatLaporanTeks()} di \berkas{PembuatLaporan} \& \fungsi{hitung()} di \berkas{PenghitungStatistik} \\
+
+                \badgenomor{2} &
+                Rekap menu terjual non-batal (peringkat, porsi, pendapatan) &
+                \fungsi{buatLaporanTeks()} di \berkas{PembuatLaporan} \& \berkas{AdapterRekapMenu} \\
+
+                \rowcolor{unguMuda}
+                \badgenomor{3} &
+                Daftar transaksi lengkap (ID, meja, status, total, waktu WIB) &
+                \fungsi{buatLaporanTeks()} di \berkas{PembuatLaporan} \& \fungsi{formatTampilanWib()} di \berkas{PengolahWaktuWib} \\
+
+                \badgenomor{4} &
+                Tombol aksi dialog (\textit{Salin, Tutup, Bagikan teks}) &
+                \fungsi{tampilkanPratinjauLaporan()}, \fungsi{salinLaporanTeks()}, \fungsi{bagikanLaporanTeks()} di \berkas{LayarStatistikFragment} \\
+
+                \rowcolor{unguMuda}
+                \badgebulat &
+                Proses di balik layar (WIB \& CSV) &
+                \fungsi{tanggalAwalUntukQueryApi()} \& \fungsi{apakahDalamRentangWib()} di \berkas{PengolahWaktuWib}, \fungsi{buatLaporanCsv()} di \berkas{PembuatLaporan} \\
+            \end{tabularx}
+    \end{columns}
+\end{frame}
+
+% ============================================================================
+% SLIDE 6: PENANGANAN KENDALA API DAN PENGUJIAN UNIT
+% ============================================================================
+\begin{frame}{Penanganan Kendala Teknis dan Pengujian Unit}
+    \begin{columns}[T,onlytextwidth]
+        \column{0.485\textwidth}
+            \begin{tikzpicture}[baseline=(boxA.north)]
+                \node[
+                    rectangle, rounded corners=8pt,
+                    fill=unguMuda, draw=unguAksen, line width=0.8pt,
+                    text width=6.15cm, minimum height=5.75cm, inner sep=9pt, align=left
+                ] (boxA) {
+                    {\small\bfseries\color{unguUtama} Penanganan Batasan API}\\[0.22cm]
+                    {\footnotesize\bfseries 1. Total Tidak Ada pada Daftar Pesanan}\\
+                    {\scriptsize \kode{StatistikViewModel} menelusuri seluruh halaman hingga \kode{idHalamanBerikutnya == null}, lalu mengambil detail pesanan non-batal secara paralel (maksimal 5 bersamaan via \kode{Semaphore}).}\\[0.28cm]
+                    {\footnotesize\bfseries 2. Konversi Waktu UTC ke WIB ($\text{UTC}+7$)}\\
+                    {\scriptsize \kode{PengolahWaktuWib} menggeser \kode{tanggal\_awal} permintaan API mundur 1 hari agar transaksi pukul 00:00--06:59 WIB tetap tercakup, lalu menyaring ketat berdasarkan tanggal WIB.}
+                };
+            \end{tikzpicture}
+
+        \column{0.485\textwidth}
+            \begin{tikzpicture}[baseline=(boxB.north)]
+                \node[
+                    rectangle, rounded corners=8pt,
+                    fill=unguMuda, draw=unguAksen, line width=0.8pt,
+                    text width=6.15cm, minimum height=5.75cm, inner sep=9pt, align=left
+                ] (boxB) {
+                    {\small\bfseries\color{unguUtama} Verifikasi Pengujian Unit}\\[0.18cm]
+                    {\scriptsize Seluruh unit test modul ini lulus melalui \kode{gradlew testDebugUnitTest}:}\\[0.16cm]
+                    {\footnotesize\bfseries $\bullet$ \kode{PengolahWaktuWibTest} (6 uji)}\\
+                    {\scriptsize Pergantian hari UTC $\rightarrow$ WIB pukul 17:00 UTC, pecahan detik, dan batas tengah malam.}\\[0.14cm]
+                    {\footnotesize\bfseries $\bullet$ \kode{PenghitungStatistikTest} (3 uji)}\\
+                    {\scriptsize Penyaringan WIB, pemisahan omzet selesai/aktif/batal, serta rekap harian dan menu terlaris.}\\[0.14cm]
+                    {\footnotesize\bfseries $\bullet$ \kode{PembuatLaporanTest} (2 uji)}\\
+                    {\scriptsize Format laporan teks WIB, \textit{UTF-8 BOM}, dan \textit{escaping} CSV.}
+                };
+            \end{tikzpicture}
+    \end{columns}
+\end{frame}
+
+% ============================================================================
+% SLIDE 7: TERIMA KASIH
+% ============================================================================
+\begin{frame}[plain]
+    \centering
+    \vspace*{\fill}
+    {\Huge\bfseries\color{unguUtama} Terima Kasih\par}
+    \vspace*{\fill}
+\end{frame}
+
+\end{document}

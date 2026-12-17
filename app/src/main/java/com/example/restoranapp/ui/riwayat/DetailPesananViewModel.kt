@@ -56,6 +56,7 @@ class DetailPesananViewModel(
         }
     }
 
+    /** Memvalidasi aturan perpindahan status lalu mengirim PATCH ke server untuk mengubah status pesanan. */
     fun ubahStatus(statusBaru: StatusPesanan) {
         val saatIni = _keadaan.value ?: return
         val pesananSaatIni = saatIni.pesanan ?: return

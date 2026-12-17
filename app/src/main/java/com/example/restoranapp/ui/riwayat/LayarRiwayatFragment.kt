@@ -2,6 +2,7 @@ package com.example.restoranapp.ui.riwayat
 
 import android.os.Bundle
 import android.view.View
+import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -11,12 +12,13 @@ import com.example.restoranapp.data.model.Pesanan
 import com.example.restoranapp.data.model.StatusPesanan
 import com.example.restoranapp.databinding.FragmentLayarRiwayatBinding
 import com.example.restoranapp.util.labelStatusPesanan
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
-/** Menampilkan daftar riwayat pesanan berhalaman, filter status, dan membuka detail pesanan. */
+/** Menampilkan daftar riwayat pesanan berhalaman, filter status, ubah status langsung, dan detail pesanan. */
 class LayarRiwayatFragment : Fragment(R.layout.fragment_layar_riwayat) {
 
     private val viewModel: RiwayatViewModel by viewModels()
-    private val adapterRiwayat = AdapterRiwayat(::bukaDetailPesanan)
+    private val adapterRiwayat = AdapterRiwayat(::bukaDetailPesanan, ::konfirmasiUbahStatusCepat)
 
     private var tampilanTerikat: FragmentLayarRiwayatBinding? = null
     private val tampilan get() = checkNotNull(tampilanTerikat)
@@ -43,6 +45,7 @@ class LayarRiwayatFragment : Fragment(R.layout.fragment_layar_riwayat) {
         super.onDestroyView()
     }
 
+    /** Menghubungkan pilihan chip filter status di layar dengan filter pada RiwayatViewModel. */
     private fun siapkanFilterStatus() {
         tampilan.grupFilterStatus.setOnCheckedStateChangeListener { _, daftarIdTerpilih ->
             val idTerpilih = daftarIdTerpilih.firstOrNull() ?: R.id.chip_semua
@@ -57,6 +60,7 @@ class LayarRiwayatFragment : Fragment(R.layout.fragment_layar_riwayat) {
         }
     }
 
+    /** Mendeteksi guliran mendekati akhir daftar untuk memicu pemuatan halaman berikutnya secara otomatis. */
     private fun buatPendengarGulir(pengaturTataLetak: LinearLayoutManager) =
         object : RecyclerView.OnScrollListener() {
             override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
@@ -77,12 +81,39 @@ class LayarRiwayatFragment : Fragment(R.layout.fragment_layar_riwayat) {
             .show(childFragmentManager, LembarDetailPesananFragment.TAG)
     }
 
+    /** Menampilkan dialog konfirmasi sebelum mengubah status pesanan langsung dari kartu Riwayat. */
+    private fun konfirmasiUbahStatusCepat(pesanan: Pesanan, statusBaru: StatusPesanan) {
+        val pesan = if (statusBaru == StatusPesanan.DIBATALKAN) {
+            getString(R.string.pesan_konfirmasi_batalkan, pesanan.id)
+        } else {
+            getString(
+                R.string.pesan_konfirmasi_ubah_status,
+                pesanan.id,
+                labelStatusPesanan(statusBaru)
+            )
+        }
+        val teksTombolYa = if (statusBaru == StatusPesanan.DIBATALKAN) {
+            R.string.tombol_ya_batalkan
+        } else {
+            R.string.tombol_ya_ubah
+        }
+
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.judul_konfirmasi_ubah_status)
+            .setMessage(pesan)
+            .setNegativeButton(R.string.tombol_batal, null)
+            .setPositiveButton(teksTombolYa) { _, _ ->
+                viewModel.ubahStatusPesanan(pesanan, statusBaru)
+            }
+            .show()
+    }
+
     private fun tampilkanKeadaan(keadaan: KeadaanRiwayat) {
         val adaDataMentah = keadaan.daftarPesanan.isNotEmpty()
-        val daftarTampil = keadaan.daftarTampil
-        val adaDataTampil = daftarTampil.isNotEmpty()
+        val daftarItem = keadaan.daftarItemTampil
+        val adaDataTampil = daftarItem.isNotEmpty()
 
-        adapterRiwayat.submitList(daftarTampil)
+        adapterRiwayat.submitList(daftarItem)
         tampilan.tombolMuatUlang.isEnabled = !keadaan.sedangMemuat
         tampilan.indikatorPemuatan.visibility = tampilkanJika(keadaan.sedangMemuat && !adaDataMentah)
         tampilan.daftarRiwayat.visibility = tampilkanJika(adaDataTampil)
@@ -90,6 +121,19 @@ class LayarRiwayatFragment : Fragment(R.layout.fragment_layar_riwayat) {
         tampilkanKeadaanKosong(keadaan, adaDataTampil)
         tampilkanBilahKesalahan(keadaan.pesanKesalahan, adaDataMentah)
         tampilkanFooterPaginasi(keadaan)
+
+        keadaan.notifikasiStatusBerhasil?.let { notifikasi ->
+            Toast.makeText(
+                requireContext(),
+                getString(
+                    R.string.pesan_status_pesanan_berhasil_diubah,
+                    notifikasi.idPesanan,
+                    labelStatusPesanan(notifikasi.statusBaru)
+                ),
+                Toast.LENGTH_SHORT
+            ).show()
+            viewModel.tandaiNotifikasiStatusDibaca()
+        }
     }
 
     private fun tampilkanKeadaanKosong(keadaan: KeadaanRiwayat, adaDataTampil: Boolean) {

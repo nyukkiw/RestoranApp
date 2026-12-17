@@ -29,6 +29,7 @@ class AdapterRekapMenu :
         private val tampilan: ItemRekapMenuBinding
     ) : RecyclerView.ViewHolder(tampilan.root) {
 
+        /** Menampilkan peringkat, nama dan kode makanan, total porsi terjual, serta total pendapatan satu menu. */
         fun tampilkan(item: RekapMenuTerjual, peringkat: Int) {
             val konteks = tampilan.root.context
             tampilan.teksPeringkatMenu.text = "$peringkat."

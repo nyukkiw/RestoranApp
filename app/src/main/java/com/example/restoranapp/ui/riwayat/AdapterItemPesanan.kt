@@ -30,6 +30,7 @@ class AdapterItemPesanan :
         private val tampilan: ItemDetailPesananBinding
     ) : RecyclerView.ViewHolder(tampilan.root) {
 
+        /** Menampilkan nama makanan, rincian jumlah porsi × harga satuan, dan subtotal rupiah satu item. */
         fun tampilkan(item: ItemPesanan) {
             val konteks = tampilan.root.context
             tampilan.teksNamaItem.text = item.namaMakanan?.takeIf { it.isNotBlank() } ?: item.kodeMakanan

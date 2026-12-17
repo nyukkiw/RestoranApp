@@ -27,6 +27,7 @@ object PembuatLaporan {
             "laporan_restoran_${tanggalAwalWib}_sd_$tanggalAkhirWib.csv"
         }
 
+    /** Menyusun laporan penjualan berbentuk teks terstruktur (ringkasan, rekap menu, dan daftar transaksi WIB). */
     fun buatLaporanTeks(ringkasan: RingkasanStatistik): String = buildString {
         appendLine("LAPORAN PENJUALAN RESTORAN")
         appendLine("Periode: ${buatLabelPeriode(ringkasan.tanggalAwalWib, ringkasan.tanggalAkhirWib)}")
@@ -89,6 +90,7 @@ object PembuatLaporan {
         }
     }.trimEnd()
 
+    /** Menyusun laporan penjualan berformat CSV dengan UTF-8 BOM dan escaping RFC 4180 untuk ekspor berkas. */
     fun buatLaporanCsv(ringkasan: RingkasanStatistik): String = buildString {
         append(BOM_UTF8)
         appendLine("ID Pesanan,Tanggal WIB,Jam WIB,Nomor Meja,Status,Total Rupiah,Rincian Item")

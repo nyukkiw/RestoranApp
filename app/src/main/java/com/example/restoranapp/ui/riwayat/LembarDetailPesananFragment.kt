@@ -91,6 +91,7 @@ class LembarDetailPesananFragment : BottomSheetDialogFragment() {
         }
     }
 
+    /** Menampilkan identitas pesanan, rincian item, total rupiah, serta tombol perubahan status yang sah. */
     private fun tampilkanDetailPesanan(pesanan: Pesanan, keadaan: KeadaanDetailPesanan) {
         tampilan.teksJudulDetail.text = getString(R.string.judul_detail_pesanan, pesanan.id)
         tampilan.teksMejaDetail.text = getString(R.string.format_nomor_meja, pesanan.nomorMeja)
@@ -131,6 +132,7 @@ class LembarDetailPesananFragment : BottomSheetDialogFragment() {
         tampilan.tombolBatalkanPesanan.isEnabled = tombolAktif
     }
 
+    /** Menampilkan dialog konfirmasi sebelum mengirim permintaan perubahan status ke DetailPesananViewModel. */
     private fun konfirmasiUbahStatus(statusBaru: StatusPesanan) {
         val pesan = if (statusBaru == StatusPesanan.DIBATALKAN) {
             getString(R.string.pesan_konfirmasi_batalkan, idPesanan)

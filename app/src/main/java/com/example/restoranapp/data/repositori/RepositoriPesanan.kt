@@ -34,9 +34,11 @@ class RepositoriPesanan(
         layanan.ambilDaftarPesanan(idSebelum, tanggalAwal, tanggalAkhir)
     }
 
+    /** Mengambil detail lengkap satu pesanan (termasuk daftar item dan total rupiah) berdasarkan ID. */
     suspend fun ambilDetailPesanan(idPesanan: Long): HasilApi<Pesanan> =
         ambilPesananDariRespon { layanan.ambilDetailPesanan(idPesanan) }
 
+    /** Mengirim permintaan PATCH ke server untuk mengubah status pesanan ke statusBaru. */
     suspend fun ubahStatusPesanan(idPesanan: Long, statusBaru: StatusPesanan): HasilApi<Pesanan> =
         ambilPesananDariRespon {
             layanan.ubahStatusPesanan(idPesanan, PermintaanUbahStatus(statusBaru.nilaiDiApi))

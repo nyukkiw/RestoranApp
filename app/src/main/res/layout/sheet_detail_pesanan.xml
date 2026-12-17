@@ -269,6 +269,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/tombol_proses_pesanan"
+                style="@style/Widget.Material3.Button"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
@@ -277,6 +278,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/tombol_selesaikan_pesanan"
+                style="@style/Widget.Material3.Button"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"

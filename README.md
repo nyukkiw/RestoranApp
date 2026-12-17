@@ -1,6 +1,6 @@
 # RestoranApp
 
-Aplikasi Android untuk pelayan restoran: melihat menu, mencatat pesanan meja, melihat riwayat, mengubah status pesanan, dan menampilkan statistik harian. Aplikasi mengambil dan mengirim data lewat REST API restoran milik dosen. Tugas akhir Pemrograman Android (Kotlin, tampilan XML).
+Aplikasi Android untuk pelayan restoran: melihat menu, mencatat pesanan meja, melihat riwayat, mengubah status pesanan, menampilkan statistik berbasis WIB, serta mengekspor laporan penjualan. Aplikasi mengambil dan mengirim data lewat REST API restoran milik dosen. Tugas akhir Pemrograman Android (Kotlin, tampilan XML).
 
 ## Status fitur
 
@@ -9,9 +9,9 @@ Aplikasi Android untuk pelayan restoran: melihat menu, mencatat pesanan meja, me
 | Layar masuk | Selesai |
 | Menu | Selesai |
 | Pesanan baru (validasi, kunci idempotensi, kirim ulang) | Selesai |
-| Riwayat dan detail pesanan | Dalam pengerjaan |
-| Ubah status pesanan | Dalam pengerjaan |
-| Statistik harian | Dalam pengerjaan |
+| Riwayat dan detail pesanan (paginasi kursor, filter status) | Selesai |
+| Ubah status pesanan | Selesai |
+| Statistik harian/rentang WIB dan laporan (teks & CSV) | Selesai |
 
 ## Cara menjalankan
 
@@ -63,9 +63,11 @@ app/src/main/java/com/example/restoranapp/
     utama/        halaman utama dengan navigasi bawah
     menu/         layar Menu
     pesananbaru/  layar Pesanan baru dan validator
-    riwayat/      layar Riwayat
-    statistik/    layar Statistik
-  util/           pemformat rupiah
+    riwayat/      layar Riwayat berhalaman, lembar detail pesanan, dan ubah status
+    statistik/    layar Statistik WIB, penghitung rekap, dan pembuat laporan teks/CSV
+  util/           pemformat rupiah, label status, dan konversi waktu UTC ke WIB
+
+laporan/          dokumentasi tugas akhir LaTeX (`laporan_restoranapp.tex`, `laporan_restoranapp.pdf`)
 ```
 
 ## Menjalankan unit test
@@ -74,4 +76,7 @@ app/src/main/java/com/example/restoranapp/
 gradlew testDebugUnitTest
 ```
 
-Dengan JDK 11 atau lebih baru. Tes yang ada saat ini memeriksa validasi pesanan (nomor meja dan porsi 1 sampai 999, penggabungan kode makanan yang sama).
+Dengan JDK 11 atau lebih baru. Tes yang tersedia memeriksa:
+- Validasi pesanan (`ValidatorPesananTest`): nomor meja dan porsi 1 sampai 999, serta penggabungan kode makanan yang sama.
+- Konversi waktu UTC ke WIB (`PengolahWaktuWibTest`): batas pergantian hari WIB, format timestamp server, dan penggeseran tanggal awal query API.
+- Statistik dan laporan (`PenghitungStatistikTest`, `PembuatLaporanTest`): penyaringan rentang WIB, perhitungan pendapatan selesai/aktif, rekap menu dan harian, serta ekspor laporan teks dan CSV.

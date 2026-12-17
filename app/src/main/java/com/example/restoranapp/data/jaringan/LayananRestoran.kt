@@ -13,11 +13,6 @@ import retrofit2.http.PATCH
 import retrofit2.http.POST
 import retrofit2.http.Query
 
-/**
- * Daftar endpoint API restoran. Jalur ditulis relatif (tanpa "/" di awal)
- * agar direktori api_restoran pada alamat dasar tetap terpakai.
- * Return-nya dibungkus Response agar kode HTTP (201 atau 200) bisa dibaca.
- */
 interface LayananRestoran {
 
     @GET("menu.php")

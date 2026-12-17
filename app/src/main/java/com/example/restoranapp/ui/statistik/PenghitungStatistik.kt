@@ -236,6 +236,7 @@ object PenghitungStatistik {
         )
     }
 
+    /** Menghitung total rupiah satu pesanan dari field totalRupiah, atau menjumlahkan subtotal item bila kosong. */
     fun hitungTotalPesanan(pesanan: Pesanan): Long? {
         if (pesanan.totalRupiah != null) return pesanan.totalRupiah
         val daftarItem = pesanan.daftarItem ?: return null

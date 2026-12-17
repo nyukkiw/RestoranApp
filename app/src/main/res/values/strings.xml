@@ -46,6 +46,10 @@
     <string name="petunjuk_lihat_detail">Ketuk untuk lihat detail</string>
     <string name="pesan_riwayat_kosong">Belum ada riwayat pesanan.</string>
     <string name="pesan_filter_riwayat_kosong">Tidak ada pesanan dengan status %1$s pada data yang dimuat.</string>
+    <string name="tombol_proses_singkat">Proses</string>
+    <string name="tombol_selesaikan_singkat">Selesaikan</string>
+    <string name="tombol_batalkan_singkat">Batalkan</string>
+    <string name="pesan_status_pesanan_berhasil_diubah">Status pesanan #%1$d diubah menjadi %2$s.</string>
 
     <!-- Detail Pesanan & Ubah Status -->
     <string name="judul_detail_pesanan">Detail Pesanan #%1$d</string>

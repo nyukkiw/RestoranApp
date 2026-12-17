@@ -25,7 +25,7 @@ import java.io.IOException
  * daftar pesanan dan melengkapi total/item dari detail pesanan) serta fitur laporan
  * (pratinjau teks, bagikan, salin, dan ekspor CSV).
  */
-class LayarStatistikFragment : Fragment(R.layout.fragment_layar_statistik) {
+class   LayarStatistikFragment : Fragment(R.layout.fragment_layar_statistik) {
 
     private val viewModel: StatistikViewModel by viewModels()
     private val adapterRekapMenu = AdapterRekapMenu()
@@ -70,6 +70,7 @@ class LayarStatistikFragment : Fragment(R.layout.fragment_layar_statistik) {
         super.onDestroyView()
     }
 
+    /** Menghubungkan chip periode WIB (Hari ini, Kemarin, 7 hari, Pilih tanggal) dengan StatistikViewModel. */
     private fun siapkanPilihanPeriode() {
         tampilan.chipHariIni.setOnClickListener {
             if (!sedangSinkronChip) viewModel.pilihHariIni()
@@ -85,6 +86,7 @@ class LayarStatistikFragment : Fragment(R.layout.fragment_layar_statistik) {
         }
     }
 
+    /** Membuka dialog kalender agar pengguna memilih satu tanggal khusus dalam zona waktu WIB. */
     private fun bukaPemilihTanggalWib() {
         val tanggalSaatIni = viewModel.keadaan.value?.tanggalAwalWib
             ?: PengolahWaktuWib.tanggalHariIniWib()
@@ -161,6 +163,7 @@ class LayarStatistikFragment : Fragment(R.layout.fragment_layar_statistik) {
         sedangSinkronChip = false
     }
 
+    /** Mengisi kartu pendapatan, total pesanan dan porsi, rincian status, rekap harian, serta menu terlaris. */
     private fun tampilkanRingkasan(ringkasan: RingkasanStatistik) {
         tampilan.teksPendapatanSelesai.text = formatRupiah(ringkasan.pendapatanSelesaiRupiah)
         tampilan.teksNilaiAktif.text = formatRupiah(ringkasan.nilaiPesananAktifRupiah)
@@ -206,6 +209,7 @@ class LayarStatistikFragment : Fragment(R.layout.fragment_layar_statistik) {
         }
     }
 
+    /** Menampilkan dialog pratinjau laporan penjualan berbasis teks lengkap dengan tombol Salin dan Bagikan. */
     private fun tampilkanPratinjauLaporan() {
         val ringkasan = viewModel.keadaan.value?.ringkasan ?: return
         val teksLaporan = PembuatLaporan.buatLaporanTeks(ringkasan)
@@ -219,6 +223,7 @@ class LayarStatistikFragment : Fragment(R.layout.fragment_layar_statistik) {
             .show()
     }
 
+    /** Membagikan teks laporan penjualan ke aplikasi lain menggunakan Intent.ACTION_SEND. */
     private fun bagikanLaporanTeks() {
         val ringkasan = viewModel.keadaan.value?.ringkasan ?: return
         val teksLaporan = PembuatLaporan.buatLaporanTeks(ringkasan)
@@ -234,6 +239,7 @@ class LayarStatistikFragment : Fragment(R.layout.fragment_layar_statistik) {
         startActivity(Intent.createChooser(intentBagikan, getString(R.string.judul_bagikan_laporan)))
     }
 
+    /** Menyalin teks laporan penjualan ke papan klip perangkat dan menampilkan notifikasi Toast. */
     private fun salinLaporanTeks() {
         val ringkasan = viewModel.keadaan.value?.ringkasan ?: return
         val teksLaporan = PembuatLaporan.buatLaporanTeks(ringkasan)
@@ -242,6 +248,7 @@ class LayarStatistikFragment : Fragment(R.layout.fragment_layar_statistik) {
         Toast.makeText(requireContext(), R.string.pesan_laporan_disalin, Toast.LENGTH_SHORT).show()
     }
 
+    /** Membuka pemilih lokasi penyimpanan sistem untuk mengekspor laporan penjualan sebagai berkas CSV. */
     private fun mulaiEksporCsv() {
         val ringkasan = viewModel.keadaan.value?.ringkasan ?: return
         val namaFile = PembuatLaporan.buatNamaFileCsv(

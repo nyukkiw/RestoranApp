@@ -21,6 +21,7 @@ class RiwayatViewModel(
         muatDaftarAwal()
     }
 
+    /** Memuat ulang halaman pertama daftar pesanan (50 data terbaru) dari server. */
     fun muatDaftarAwal() {
         val saatIni = _keadaan.value ?: KeadaanRiwayat()
         if (saatIni.sedangMemuat) return
@@ -56,6 +57,7 @@ class RiwayatViewModel(
         }
     }
 
+    /** Memuat halaman riwayat berikutnya memakai kursor idHalamanBerikutnya lalu menggabungkannya tanpa duplikat. */
     fun muatHalamanBerikutnya() {
         val saatIni = _keadaan.value ?: return
         val kursor = saatIni.idHalamanBerikutnya ?: return
@@ -91,10 +93,70 @@ class RiwayatViewModel(
         }
     }
 
+    /** Mengubah status filter aktif pada state layar Riwayat (null berarti menampilkan semua status). */
     fun pilihFilterStatus(status: StatusPesanan?) {
         val saatIni = _keadaan.value ?: return
         if (saatIni.filterStatus == status) return
         _keadaan.value = saatIni.copy(filterStatus = status)
+    }
+
+    /**
+     * Mengubah status satu pesanan langsung dari daftar Riwayat sesuai aturan perpindahan status,
+     * lalu memperbarui kartu terkait begitu server mengembalikan status terbaru.
+     */
+    fun ubahStatusPesanan(pesanan: Pesanan, statusBaru: StatusPesanan) {
+        val saatIni = _keadaan.value ?: return
+        if (pesanan.id in saatIni.idSedangUbahStatus) return
+
+        val pesananTerkini = saatIni.daftarPesanan.find { it.id == pesanan.id } ?: pesanan
+        val tujuanBoleh = pesananTerkini.statusPesanan?.statusTujuanYangBoleh().orEmpty()
+        if (statusBaru !in tujuanBoleh) return
+
+        _keadaan.value = saatIni.copy(
+            idSedangUbahStatus = saatIni.idSedangUbahStatus + pesanan.id,
+            notifikasiStatusBerhasil = null,
+            pesanKesalahan = null
+        )
+
+        viewModelScope.launch {
+            when (val hasil = repositoriPesanan.ubahStatusPesanan(pesanan.id, statusBaru)) {
+                is HasilApi.Berhasil -> {
+                    val terbaru = _keadaan.value ?: saatIni
+                    val daftarBaru = terbaru.daftarPesanan.map { lama ->
+                        if (lama.id == pesanan.id) {
+                            hasil.data.copy(
+                                dibuatPada = hasil.data.dibuatPada ?: lama.dibuatPada,
+                                daftarItem = hasil.data.daftarItem ?: lama.daftarItem,
+                                totalRupiah = hasil.data.totalRupiah ?: lama.totalRupiah
+                            )
+                        } else {
+                            lama
+                        }
+                    }
+                    val statusTercatat = hasil.data.statusPesanan ?: statusBaru
+                    _keadaan.value = terbaru.copy(
+                        daftarPesanan = daftarBaru,
+                        idSedangUbahStatus = terbaru.idSedangUbahStatus - pesanan.id,
+                        notifikasiStatusBerhasil = NotifikasiStatusBerhasil(pesanan.id, statusTercatat),
+                        pesanKesalahan = null
+                    )
+                }
+                is HasilApi.Gagal -> {
+                    val terbaru = _keadaan.value ?: saatIni
+                    _keadaan.value = terbaru.copy(
+                        idSedangUbahStatus = terbaru.idSedangUbahStatus - pesanan.id,
+                        pesanKesalahan = hasil.pesan
+                    )
+                }
+            }
+        }
+    }
+
+    /** Menghapus notifikasi status berhasil setelah ditampilkan di layar agar tidak muncul berulang. */
+    fun tandaiNotifikasiStatusDibaca() {
+        val saatIni = _keadaan.value ?: return
+        if (saatIni.notifikasiStatusBerhasil == null) return
+        _keadaan.value = saatIni.copy(notifikasiStatusBerhasil = null)
     }
 
     /**
@@ -105,7 +167,11 @@ class RiwayatViewModel(
         val saatIni = _keadaan.value ?: return
         val daftarBaru = saatIni.daftarPesanan.map { lama ->
             if (lama.id == pesananTerbaru.id) {
-                pesananTerbaru.copy(dibuatPada = pesananTerbaru.dibuatPada ?: lama.dibuatPada)
+                pesananTerbaru.copy(
+                    dibuatPada = pesananTerbaru.dibuatPada ?: lama.dibuatPada,
+                    daftarItem = pesananTerbaru.daftarItem ?: lama.daftarItem,
+                    totalRupiah = pesananTerbaru.totalRupiah ?: lama.totalRupiah
+                )
             } else {
                 lama
             }
